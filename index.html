@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>구매품의 기안 작성</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Malgun Gothic','맑은 고딕',Arial,sans-serif;font-size:13px;background:#eef1f5;color:#222}
+body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
+#bar{position:sticky;top:0;z-index:5;background:#1f3a5f;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bar button{padding:6px 12px;border:0;border-radius:4px;cursor:pointer;background:#fff;color:#1f3a5f;font-weight:bold}
+#bar button.pri{background:#ffd54f}
+#bar label{display:flex;align-items:center;gap:4px}
+#bar input[type=number]{width:70px}
+#msg{margin-left:auto;color:#ffd54f;font-weight:bold}
+#wrap{display:flex;gap:0;padding:12px;align-items:stretch}
+#form{flex:0 0 calc(50% - 6px);min-width:240px;background:#fff;padding:12px;border-radius:6px;height:calc(100vh - 70px);overflow:auto}
+#resizer{flex:0 0 12px;cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}
+#resizer::after{content:'';width:4px;height:48px;border-radius:2px;background:#bcc5d3;transition:background .15s,height .15s}
+#resizer:hover::after,body.resizing #resizer::after{background:#1f3a5f;height:72px}
+#prevbox{flex:1 1 0;min-width:240px;background:#fff;padding:16px;border-radius:6px;height:calc(100vh - 70px);overflow:auto}
+h3{margin:16px 0 6px;padding:4px 8px;background:#ccffcc;border-left:4px solid #2e7d32;font-size:14px}
+label.f{display:block;margin:4px 0}
+label.f span{display:block;font-size:12px;color:#555;margin-bottom:1px}
+input[type=text],input:not([type]),input[type=number],textarea,select{width:100%;padding:4px 6px;border:1px solid #bbb;border-radius:3px;font-family:inherit;font-size:13px}
+textarea{resize:vertical}
+table.ft{border-collapse:collapse;width:100%;margin:4px 0}
+table.ft td,table.ft th{border:1px solid #ccc;padding:2px;font-size:12px;vertical-align:top}
+table.ft th{background:#f3f3f3}
+.ov{overflow-x:auto}
+.ov table.ft td input,.ov table.ft td textarea{min-width:110px}
+button.s{padding:3px 8px;border:1px solid #888;background:#f7f7f7;border-radius:3px;cursor:pointer}
+button.x{padding:1px 6px;border:1px solid #c66;color:#c33;background:#fff;border-radius:3px;cursor:pointer}
+.hint{font-size:11px;color:#777;margin:2px 0}
+.auth{background:#fff8e1;border:1px solid #f0c36d;padding:6px;margin:4px 0;font-size:12px}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button class="pri" id="bCopy">📋 본문 복사</button>
+  <button class="pri" id="bCopyT">🏷 제목 복사</button>
+  <label>표 폭(px) <input type="number" id="sW" min="400" max="1000"></label>
+  <label><input type="checkbox" id="sMerged">"실적" 병합 헤더</label>
+  <label><input type="checkbox" id="sN">[N척] 합계 행</label>
+  <button id="bExample">예시 불러오기</button>
+  <button id="bReset">초기화</button>
+  <button id="bExp">JSON 저장</button>
+  <button id="bImp">JSON 불러오기</button>
+  <input type="file" id="fImp" accept=".json" style="display:none">
+  <span id="msg"></span>
+</div>
+<div id="wrap">
+  <div id="form"></div>
+  <div id="resizer" title="드래그하여 좌우 비율 조절 (더블클릭 시 50:50 복원)"></div>
+  <div id="prevbox"><div id="preview"></div></div>
+</div>
+<div id="dls"></div>
+
+<script>
+/*CORE_START*/
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const escBr=s=>esc(s).replace(/\r?\n/g,'<br>');
+const num=s=>{const t=String(s==null?'':s).replace(/[, ]/g,'');if(t===''||t==='-')return NaN;const n=Number(t);return isNaN(n)?NaN:n;};
+const has=n=>typeof n==='number'&&!isNaN(n);
+const fmt=n=>has(n)?Math.round(n).toLocaleString('en-US'):'';
+const pct=n=>has(n)&&isFinite(n)?(n*100).toFixed(1)+'%':'';
+const FONT="font-family:'Malgun Gothic','맑은 고딕',Arial,sans-serif;";
+const BD='1px solid #000',BL='2px solid #0000ff',BK='2px solid #000';
+const YEL='#fbf0c4',GRN='#ccffcc';
+
+function td(c,o){o=o||{};const b=o.b||{};
+  const st=['border-top:'+(b.t||BD),'border-right:'+(b.r||BD),'border-bottom:'+(b.b||BD),'border-left:'+(b.l||BD),
+    'padding:5px 3px','font-size:'+(o.fs||13)+'px',FONT,'text-align:'+(o.al||'center'),'vertical-align:middle',
+    o.bg?'background-color:'+o.bg:'',o.bold?'font-weight:bold':'font-weight:normal',
+    o.nw?'white-space:nowrap':'word-wrap:break-word','color:'+(o.color||'#000')].filter(Boolean).join(';');
+  return '<td'+(o.w?' width="'+o.w+'"':'')+(o.cs?' colspan="'+o.cs+'"':'')+(o.rs?' rowspan="'+o.rs+'"':'')+(o.bg?' bgcolor="'+o.bg+'"':'')+
+    ' align="'+(o.al||'center')+'" valign="middle" style="'+st+'">'+(c===''||c==null?'&nbsp;':c)+'</td>';}
+function tbl(W,cols,rows,noBorder){
+  return '<table width="'+W+'" cellspacing="0" cellpadding="0" style="width:'+W+'px;table-layout:fixed;border-collapse:collapse;">'+
+    '<colgroup>'+cols.map(c=>'<col width="'+c+'" style="width:'+c+'px">').join('')+'</colgroup>'+
+    rows.map(r=>'<tr>'+r.join('')+'</tr>').join('')+'</table>';}
+function scaleCols(base,W){const t=base.reduce((a,b)=>a+b,0);let acc=0;
+  return base.map((b,i)=>{if(i===base.length-1)return W-acc;const v=Math.round(b*W/t);acc+=v;return v;});}
+function equalCols(labW,n,W){const rest=W-labW;const b=Math.floor(rest/n);const a=[];for(let i=0;i<n;i++)a.push(i===n-1?rest-b*(n-1):b);return a;}
+const sum=a=>{const f=a.filter(has);return f.length?f.reduce((x,y)=>x+y,0):NaN;};
+
+const DEF_LISTS={
+ project:['GULF ENERGY MARITIME, 74K PC'],target:['S1826/27/28/29/30/31'],
+ vendor:['한국에머슨프로세스매니지먼트마린솔루션즈(주)'],item:['FUEL OIL FLOW METER'],code:['QQF19'],
+ unit:['USD/척','KRW/척'],pay:['당사 정기지불 (영세율, 입고마감 60일 결제)'],delivery:['당사 도착도'],
+ cls:['LR','ABS','DNV','KR','BV','NK','CCS'],ship:['S1826','S1827','S1828','S1829','S1830','S1831','S1822'],
+ qname:['한국에머슨'],country:['KOREA']};
+const LIST_LABEL={project:'프로젝트',target:'대상호선',vendor:'계약업체',item:'계약품목',code:'예산코드',unit:'단위',
+ pay:'지불조건',delivery:'인도조건',cls:'선급',ship:'호선',qname:'견적업체명(약칭)',country:'국가'};
+
+const emptyB=()=>({A:'',B:'',C:''});
+function blank(){return{title:'',titleAuto:true,intro:'표제 관련, 하기와 같이 품의 드리오니 재가 바랍니다.',
+ project:'',targets:'',vendor:'',item:'',code:'',unit:'',ships:'',maker:'',extra:'',addB:'',
+ budget:{base:emptyB(),extra:emptyB(),add:emptyB()},
+ pay:'',finNote:'',delivery:'',subTarget:'',subLink:'',dates:[{ship:'',date:''}],
+ quotes:[{name:'',country:'',quote:'',trans:'',fin:'',sel:'',extra:'',deliv:'',pay:''}],
+ notes:'',transBasis:'',finBasis:'',
+ actual:[{ship:'',spec:'',cls:'',vendor:'',amount:'',date:''},{ship:'',spec:'',cls:'',vendor:'',amount:'',date:''}],
+ authMode:'auto',attach:''};}
+function example(){const s=blank();Object.assign(s,{
+ project:'GULF ENERGY MARITIME, 74K PC',targets:'S1826/27/28/29/30/31',
+ vendor:'한국에머슨프로세스매니지먼트마린솔루션즈(주)',item:'FUEL OIL FLOW METER',code:'QQF19',unit:'USD/척',
+ maker:'N/A',extra:'N/A',addB:'N/A',
+ pay:'당사 정기지불 (영세율, 입고마감 60일 결제)',finNote:"※ 상기 계약(또는 지출)에 대하여 재무팀 사전 협의 완료 ('26.12.01)",
+ delivery:'당사 도착도',subTarget:'대상 (중소기업)',subLink:'미연동 (구매품의 완료 후 하도급대금 미연동 계약서 체결 예정)',
+ dates:[['S1826',"'28.01.28"],['S1827',"'28.03.05"],['S1828',"'28.04.20"],['S1829',"'28.05.27"],['S1830',"'28.07.08"],['S1831',"'28.08.11"]].map(a=>({ship:a[0],date:a[1]})),
+ quotes:[{name:'한국에머슨',country:'KOREA',quote:'12700',trans:'',fin:'4',sel:'',extra:'',deliv:'당사 도착도',pay:'당사 정기지불\n(입고마감 60일 결제)'}],
+ notes:"MAKER LIST 미등재 품목으로 S1822 (GEM, 74K PC) 동일 실적 업체인 '한국에머슨'과 계약 추진\nS1822 (GEM, 74K PC) 동일 사양으로 S1822 실적가와 동일 금액으로 공급 합의\n동일 선주 및 동일 사양 건조 선박은 기술검토 결과서 미발행 (첨부 '업무연락' 참조)",
+ transBasis:'N/A',finBasis:'구매확인서 발급수수료 4 USD/건',
+ actual:[{ship:'S1826',spec:'GEM, 74K PC',cls:'LR',vendor:'한국에머슨',amount:'12,700',date:"'26.11"},
+         {ship:'S1822',spec:'GEM, 74K PC',cls:'←',vendor:'←',amount:'←',date:"'25.01"}],
+ attach:'구매견적서 R0, 구매사양서 R0, 업무연락'});
+ s.budget.base={A:'13000',B:'',C:'12700'};return s;}
+
+function mkTitle(s){const p=['[개별계약-신규]'];const t=(s.targets||'').trim(),pr=(s.project||'').trim(),it=(s.item||'').trim();
+ if(t)p.push(t);if(pr)p.push('('+pr+')');if(it)p.push(it);p.push('구매의 건');return p.join(' ');}
+function shipCount(s){const n=parseInt(s.ships,10);if(n>0)return n;
+ const d=(s.dates||[]).filter(r=>(r.ship||'').trim()||(r.date||'').trim()).length;if(d)return d;
+ const t=(s.targets||'').trim();if(t)return t.split('/').length;return 1;}
+
+function calcRow(r){const A=num(r.A),B=num(r.B),C=num(r.C);
+ if(!has(A)&&!has(B)&&!has(C))return null;
+ const D=(has(B)||has(C))?(has(B)?B:0)+(has(C)?C:0):NaN;
+ const Dv=has(D)?D:0;const E=has(A)?A-Dv:NaN;
+ return{A,B,C,D,E,rate:has(A)&&A?Dv/A:NaN,save:has(A)&&A?E/A:NaN};}
+function budgetCalc(s,n){
+ const rows=['base','extra','add'].map(k=>calcRow(s.budget[k]));
+ const live=rows.filter(Boolean);
+ const mk=m=>{const A=sum(live.map(r=>r.A)),B=sum(live.map(r=>r.B)),C=sum(live.map(r=>r.C));
+   return calcRow({A:has(A)?A*m:'',B:has(B)?B*m:'',C:has(C)?C*m:''});};
+ return{rows,t1:live.length?mk(1):null,tN:live.length?mk(n):null};}
+
+function budgetTable(s,set){
+ const W=set.W,n=shipCount(s),bc=budgetCalc(s,n);
+ const cols=scaleCols([150,75,70,80,80,75,65,65],W);
+ const H=(t,o)=>td(t,Object.assign({bg:YEL,bold:true},o||{}));
+ const rows=[];
+ if(set.merged){
+  rows.push([H('구분',{rs:2,w:cols[0]}),H('총 예산<br>(A)',{rs:2,w:cols[1]}),H('실적',{cs:3}),
+   H('잔여 예산<br>(E=A-D)',{rs:2,w:cols[5]}),H('집행률<br>(D/A)',{rs:2,w:cols[6]}),H('절감률<br>(E/A)',{rs:2,w:cols[7]})]);
+  rows.push([H('기 실적<br>(B)',{w:cols[2]}),H('금번<br>품의액<br>(C)',{w:cols[3]}),H('누계<br>(D=B+C)',{w:cols[4]})]);
+ }else{
+  rows.push([H('구분',{w:cols[0]}),H('총 예산<br>(A)',{w:cols[1]}),H('실적<br>기 실적(B)',{w:cols[2]}),H('실적<br>금번 품의액(C)',{w:cols[3]}),
+   H('실적<br>누계(D=B+C)',{w:cols[4]}),H('잔여 예산<br>(E=A-D)',{w:cols[5]}),H('집행률<br>(D/A)',{w:cols[6]}),H('절감률<br>(E/A)',{w:cols[7]})]);
+ }
+ const vals=c=>c?[fmt(c.A),fmt(c.B),fmt(c.C),fmt(c.D),fmt(c.E),pct(c.rate),pct(c.save)]:['','','','','','',''];
+ const plain=(label,c)=>{const v=vals(c);return [td(label,{nw:true})].concat(v.map(x=>td(x)));};
+ rows.push(plain('기준예산 (건조예산)',bc.rows[0]));
+ rows.push(plain('EXTRA/CREDIT',bc.rows[1]));
+ rows.push(plain('추가 예산',bc.rows[2]));
+ const v1=vals(bc.t1),all=['조정예산 ['+'1척]'].concat(v1);
+ rows.push(all.map((x,i)=>td(x,{bg:GRN,bold:true,nw:i===0,b:{t:BL,b:BL,l:i===0?BL:BD,r:i===7?BL:BD}})));
+ if(set.showN){const vN=vals(bc.tN);
+  rows.push(['조정예산 ['+n+'척]'].concat(vN).map((x,i)=>td(x,{bold:true,nw:i===0})));}
+ return tbl(W,cols,rows);}
+
+function grid(W,labW,n,rows,o){const cw=equalCols(labW,n,W);const last=rows.length-1;
+ const trs=rows.map((r,ri)=>{const hd=!!r.hdr,tt=!!r.total;const bg=(hd||tt)?YEL:GRN;
+  const cells=[td(r.label,{w:labW,bg:(hd||tt)?YEL:'',bold:hd||tt||o.labBold,nw:true,b:{t:tt?BK:BD,b:tt?BK:BD,l:tt?BK:BD,r:BD}})];
+  for(let ci=0;ci<n;ci++){
+   cells.push(td(r.cells[ci]==null?'':r.cells[ci],{w:cw[ci],bg,bold:hd||tt||o.bold,b:{
+     t:(ci===0&&ri===0)?BL:(tt?BK:BD),b:(ci===0&&ri===last)?BL:(tt?BK:BD),
+     l:ci===0?BL:BD,r:ci===0?BL:((ci===n-1&&tt)?BK:BD)}}));}
+  return cells;});
+ return tbl(W,[labW].concat(cw),trs);}
+
+const PREFIX='조달 / 6. 구매 계약 및 발주 / 가. 구매계약 / (2) 품목별 계약 및 정산 품의(품의금액 기준) / ';
+const TAIL={'부문장':'① 건당 10억원 (USD 100만) 이상','실장':'② 건당 1천만원 (USD 1만) 이상','팀장':'③ 건당 1천만원 (USD 1만) 미만'};
+function authority(s){let role='';
+ if(s.authMode&&s.authMode!=='auto')role=s.authMode;
+ else{const bc=budgetCalc(s,1);const C=bc.t1?bc.t1.C:NaN;
+  if(has(C)){const amt=C*shipCount(s);const krw=/KRW|원/i.test(s.unit||'');const hi=krw?1e9:1e6,lo=krw?1e7:1e4;
+   role=amt>=hi?'부문장':(amt>=lo?'실장':'팀장');}}
+ return{role,text:role?PREFIX+TAIL[role]:''};}
+
+function build(s,set){
+ const W=set.W;const F=FONT+'font-size:13px;';
+ const P=(h,m)=>'<div style="margin:0 0 '+(m==null?6:m)+'px 0;'+F+'">'+h+'</div>';
+ const SP='<div style="margin:0;height:10px;line-height:10px;">&nbsp;</div>';
+ const HD=t=>'<div style="margin:0 0 6px 0;'+F+'"><span style="background-color:#ccffcc;font-weight:bold;">'+esc(t)+'</span></div>';
+ const blue=v=>'<b style="color:#0000ff;">'+esc(v)+'</b>';
+ const item=(l,v)=>P('<b>'+esc(l)+' : </b>'+blue(v));
+ const unitLine=()=>tbl(W,[W],[[td('[단위 : '+esc(s.unit||'')+']',{al:'right',b:{t:'0',r:'0',b:'0',l:'0'},fs:12})]]);
+ let h='';
+ h+=P(escBr(s.intro),20);
+ h+='<div align="center" style="text-align:center;margin:0 0 14px 0;'+F+'"><b>▣ 아 래 ▣</b></div>';
+ h+=HD('Ⅰ. 구매 및 예산 내역');
+ h+=item('1. 프로젝트',s.project)+item('2. 대상호선',s.targets)+item('3. 계약업체',s.vendor)+item('4. 계약품목',s.item)+item('5. 예산내역',s.code);
+ h+=unitLine()+budgetTable(s,set);
+ h+=P('<b>6. MAKER LIST : '+esc(s.maker)+'</b>')+P('<b>7. EXTRA/CREDIT : '+esc(s.extra)+'</b>')+P('<b>8. 추가 예산 : '+esc(s.addB)+'</b>');
+ h+=SP;
+ h+=HD('Ⅱ. 구매 조건');
+ h+=item('1. 지불조건',s.pay);
+ if(s.finNote)h+=P(esc(s.finNote));
+ h+=P('<b>2. 인도조건 : '+esc(s.delivery)+'</b>');
+ h+=P('<b>3. 하도급(납품)대금 연동 조건</b>');
+ h+=P('&nbsp;&nbsp;가. 대상 여부 : '+esc(s.subTarget))+P('&nbsp;&nbsp;나. 연동 여부 : '+esc(s.subLink));
+ h+=P('<b>4. 납기일자</b>');
+ const ds=s.dates.filter(r=>(r.ship||'').trim()||(r.date||'').trim());
+ if(ds.length){const cw=equalCols(0,ds.length,W);
+  h+=tbl(W,cw,[ds.map((r,i)=>td(esc(r.ship),{bg:YEL,bold:true,w:cw[i]})),ds.map((r,i)=>td(esc(r.date),{w:cw[i]}))]);}
+ h+=SP;
+ h+=HD('Ⅲ. 견적 비교');
+ h+=unitLine();
+ const qs=s.quotes,nq=qs.length;
+ const dash=v=>{const t=String(v==null?'':v).trim();return t===''?'-':esc(t);};
+ const tot=qs.map(q=>sum([num(q.quote),num(q.trans),num(q.fin),num(q.sel),num(q.extra)]));
+ const pos=tot.filter(x=>has(x)&&x>0);const mn=pos.length?Math.min.apply(null,pos):NaN;
+ const qrows=[
+  {label:'구분',hdr:true,cells:qs.map(q=>esc(q.name)+(q.country?'<br>('+esc(q.country)+')':''))},
+  {label:'견적금액',cells:qs.map(q=>dash(q.quote))},
+  {label:'운송비용',cells:qs.map(q=>dash(q.trans))},
+  {label:'금융비용',cells:qs.map(q=>dash(q.fin))},
+  {label:'업체선정',cells:qs.map(q=>dash(q.sel))},
+  {label:'추가비용',cells:qs.map(q=>dash(q.extra))},
+  {label:'합 계',total:true,cells:tot.map(t=>has(t)?fmt(t):'-')},
+  {label:'차 액',cells:tot.map(t=>{const d=has(t)&&has(mn)?t-mn:NaN;return has(d)&&d!==0?fmt(d):'-';})},
+  {label:'인도조건',cells:qs.map(q=>escBr(q.deliv))},
+  {label:'지불조건',cells:qs.map(q=>escBr(q.pay))}];
+ h+=grid(W,110,nq,qrows,{});
+ h+=P('<b>1. 견적 특이사항</b>');
+ const KG=['가','나','다','라','마','바','사','아','자','차'];
+ s.notes.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach((l,i)=>{h+=P('&nbsp;&nbsp;'+KG[i%10]+'. '+esc(l));});
+ h+=P('<b>2. 운송비용 산출기준 : </b>'+esc(s.transBasis))+P('<b>3. 금융비용 산출기준 : </b>'+esc(s.finBasis));
+ h+=SP;
+ h+=HD('Ⅳ. 실적 내역');
+ h+=unitLine();
+ const as=s.actual,na=as.length;
+ const arows=[
+  {label:'구분',hdr:true,cells:as.map(a=>esc(a.ship)+(a.spec?'<br>('+esc(a.spec)+')':''))},
+  {label:'선 급',cells:as.map(a=>esc(a.cls))},{label:'계약업체',cells:as.map(a=>esc(a.vendor))},
+  {label:'계약금액',cells:as.map(a=>esc(a.amount))},{label:'계약시점',cells:as.map(a=>esc(a.date))}];
+ h+=grid(W-0,110,na,arows,{bold:true,labBold:true});
+ h+=SP;
+ const au=authority(s);
+ h+=HD('Ⅴ. 위임전결권한규정 표기');
+ h+=P('<b>1. 전결권 : '+esc(au.role)+'</b>');
+ h+=P('<b>2. 위임전결권한규정표 : </b>'+esc(au.text));
+ if(s.attach)h+=P('※ 첨부 : '+esc(s.attach));
+ return h;}
+/*CORE_END*/
+
+/* ---------------- UI ---------------- */
+const KS='pd_state_v2',KSET='pd_set_v2',KL='pd_lists_v2';
+const clone=o=>JSON.parse(JSON.stringify(o));
+function ld(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v||def;}catch(e){return def;}}
+let S=Object.assign(example(),ld(KS,{}));
+let SET=Object.assign({W:660,merged:true,showN:true,split:50},ld(KSET,{}));
+let LISTS=Object.assign(clone(DEF_LISTS),ld(KL,{}));
+const $=id=>document.getElementById(id);
+function getp(p){return p.split('.').reduce((o,k)=>o[k],S);}
+function setp(p,v){const a=p.split('.');const l=a.pop();a.reduce((o,k)=>o[k],S)[l]=v;}
+function flash(t){const m=$('msg');m.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>m.textContent='',3000);}
+function save(){try{localStorage.setItem(KS,JSON.stringify(S));localStorage.setItem(KSET,JSON.stringify(SET));}catch(e){}}
+
+function applySplit(p){
+ const v=Math.max(20,Math.min(80,Number(p)||50));
+ SET.split=Math.round(v*10)/10;
+ $('form').style.flex='0 0 calc('+SET.split+'% - 6px)';
+}
+(function initResizer(){
+ const r=$('resizer'),wrap=$('wrap');
+ let drag=false;
+ r.addEventListener('pointerdown',e=>{
+  drag=true;document.body.classList.add('resizing');
+  if(r.setPointerCapture)r.setPointerCapture(e.pointerId);
+  e.preventDefault();
+ });
+ window.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const rect=wrap.getBoundingClientRect();
+  const cs=getComputedStyle(wrap);
+  const pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0;
+  const innerW=rect.width-pl-pr;
+  if(innerW<=0)return;
+  const rel=e.clientX-rect.left-pl;
+  applySplit((rel/innerW)*100);
+ });
+ const stop=()=>{if(!drag)return;drag=false;document.body.classList.remove('resizing');save();};
+ window.addEventListener('pointerup',stop);
+ window.addEventListener('pointercancel',stop);
+ r.addEventListener('dblclick',()=>{applySplit(50);save();flash('좌우 비율을 50:50으로 복원했습니다');});
+})();
+
+const L=(l,p,list)=>'<label class="f"><span>'+l+'</span><input data-p="'+p+'" '+(list?'list="dl_'+list+'" ':'')+'value="'+esc(getp(p))+'" autocomplete="off"></label>';
+const T=(l,p,r)=>'<label class="f"><span>'+l+'</span><textarea data-p="'+p+'" rows="'+(r||2)+'">'+esc(getp(p))+'</textarea></label>';
+function arrGrid(arr,fields,delAct,addAct,addLabel){
+ const a=S[arr];
+ let h='<div class="ov"><table class="ft"><tr><th></th>'+a.map((x,i)=>'<th>'+(i+1)+' <button class="x" data-act="'+delAct+'" data-i="'+i+'">✕</button></th>').join('')+'</tr>';
+ fields.forEach(f=>{h+='<tr><th>'+f[1]+'</th>'+a.map((x,i)=>'<td>'+(f[3]?
+  '<textarea rows="2" data-a="'+arr+'" data-i="'+i+'" data-f="'+f[0]+'">'+esc(x[f[0]])+'</textarea>':
+  '<input data-a="'+arr+'" data-i="'+i+'" data-f="'+f[0]+'" '+(f[2]?'list="dl_'+f[2]+'" ':'')+'value="'+esc(x[f[0]])+'" autocomplete="off">')+'</td>').join('')+'</tr>';});
+ return h+'</table></div><button class="s" data-act="'+addAct+'">➕ '+addLabel+'</button>';}
+
+function renderForm(){
+ const au=authority(S);
+ let h='';
+ h+='<label class="f"><span>제목 <label style="display:inline"><input type="checkbox" id="tAuto" '+(S.titleAuto?'checked':'')+'> 자동 입력 ([개별계약-신규] 대상호선 (프로젝트) 계약품목 구매의 건)</label></span><input id="tInput" data-p="title" value="'+esc(S.title)+'"></label>';
+ h+=T('도입 문구','intro',2);
+ h+='<h3>Ⅰ. 구매 및 예산 내역</h3>';
+ h+=L('1. 프로젝트','project','project')+L('2. 대상호선','targets','target')+L('3. 계약업체','vendor','vendor')+L('4. 계약품목','item','item')+L('5. 예산내역(예산코드)','code','code')+L('단위','unit','unit');
+ h+='<label class="f" style="background:#fff8c4;padding:4px"><span>척 수 (비우면 납기일자 줄 수로 자동 계산, 현재 '+shipCount(S)+'척)</span><input type="number" min="1" data-p="ships" value="'+esc(S.ships)+'"></label>';
+ h+='<table class="ft"><tr><th>구분</th><th>총 예산(A)</th><th>기 실적(B)</th><th>금번 품의액(C)</th></tr>';
+ [['base','기준예산 (건조예산)'],['extra','EXTRA/CREDIT'],['add','추가 예산']].forEach(r=>{
+  h+='<tr><th>'+r[1]+'</th>'+['A','B','C'].map(c=>'<td><input data-p="budget.'+r[0]+'.'+c+'" value="'+esc(S.budget[r[0]][c])+'"></td>').join('')+'</tr>';});
+ h+='</table><div class="hint">누계·잔여·집행률·절감률·조정예산은 자동 계산됩니다.</div>';
+ h+=L('6. MAKER LIST','maker')+L('7. EXTRA/CREDIT','extra')+L('8. 추가 예산','addB');
+ h+='<h3>Ⅱ. 구매 조건</h3>';
+ h+=L('1. 지불조건','pay','pay')+L('재무팀 협의 문구','finNote')+L('2. 인도조건','delivery','delivery')+L('3-가. 대상 여부','subTarget')+L('3-나. 연동 여부','subLink');
+ h+='<b>4. 납기일자</b><table class="ft"><tr><th>#</th><th>호선</th><th>납기일</th><th></th></tr>';
+ S.dates.forEach((r,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input data-a="dates" data-i="'+i+'" data-f="ship" list="dl_ship" value="'+esc(r.ship)+'"></td><td><input data-a="dates" data-i="'+i+'" data-f="date" value="'+esc(r.date)+'"></td><td><button class="x" data-act="delDate" data-i="'+i+'">✕</button></td></tr>';});
+ h+='</table><button class="s" data-act="addDate">➕ 호선 추가</button> <button class="s" data-act="fitShips">척 수를 줄 수에 맞춤</button>';
+ h+='<h3>Ⅲ. 견적 비교</h3>';
+ h+=arrGrid('quotes',[['name','업체명','qname'],['country','국가','country'],['quote','견적금액'],['trans','운송비용'],['fin','금융비용'],['sel','업체선정'],['extra','추가비용'],['deliv','인도조건','delivery'],['pay','지불조건',null,true]],'delQuote','addQuote','업체 열 추가');
+ h+='<div class="hint">첫 번째 업체 열만 파란 굵은 테두리로 표시됩니다. 합계·차액은 자동 계산됩니다.</div>';
+ h+=T('1. 견적 특이사항 (한 줄에 하나, 가·나·다 자동)','notes',4)+L('2. 운송비용 산출기준','transBasis')+L('3. 금융비용 산출기준','finBasis');
+ h+='<h3>Ⅳ. 실적 내역</h3>';
+ h+=arrGrid('actual',[['ship','호선','ship'],['spec','사양 (괄호 안)'],['cls','선급','cls'],['vendor','계약업체','qname'],['amount','계약금액'],['date','계약시점']],'delActual','addActual','호선 열 추가');
+ h+='<h3>Ⅴ. 위임전결권한규정 표기</h3>';
+ h+='<label class="f"><span>전결권</span><select data-p="authMode">'+[['auto','자동 (품의금액 기준)'],['부문장','부문장'],['실장','실장'],['팀장','팀장']].map(o=>'<option value="'+o[0]+'"'+(S.authMode===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>';
+ h+='<div class="auth" id="authInfo"></div>';
+ h+=L('※ 첨부','attach');
+ h+='<h3>드롭다운 목록 관리</h3><div class="hint">한 줄에 하나씩 입력 후 [목록 저장]. 이 PC 브라우저에 저장되며, 초기화해도 유지됩니다.</div>';
+ Object.keys(LIST_LABEL).forEach(k=>{h+='<label class="f"><span>'+LIST_LABEL[k]+'</span><textarea rows="2" data-l="'+k+'">'+esc((LISTS[k]||[]).join('\n'))+'</textarea></label>';});
+ h+='<button class="s" data-act="saveLists">목록 저장</button> <button class="s" data-act="defLists">기본값 복원</button> <button class="s" data-act="expLists">목록 내보내기</button> <button class="s" data-act="impLists">목록 가져오기</button><input type="file" id="fLists" accept=".json" style="display:none">';
+ $('form').innerHTML=h;
+ $('tAuto').onchange=e=>{S.titleAuto=e.target.checked;upd();};
+ $('fLists').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);Object.keys(LIST_LABEL).forEach(k=>{if(Array.isArray(o[k]))LISTS[k]=o[k];});localStorage.setItem(KL,JSON.stringify(LISTS));renderDls();renderForm();flash('목록을 불러왔습니다');}catch(x){flash('목록 파일 오류');}};r.readAsText(f);};
+ upd(true);}
+function renderDls(){$('dls').innerHTML=Object.keys(LISTS).map(k=>'<datalist id="dl_'+k+'">'+(LISTS[k]||[]).map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>').join('');}
+function upd(skipForm){
+ if(S.titleAuto){S.title=mkTitle(S);const t=$('tInput');if(t)t.value=S.title;}
+ const au=authority(S);const ai=$('authInfo');
+ if(ai)ai.innerHTML='<b>1. 전결권 : '+esc(au.role||'(품의금액 입력 시 자동)')+'</b><br>2. 위임전결권한규정표 : '+esc(au.text);
+ $('preview').innerHTML=build(S,SET);save();}
+
+$('form').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.p){setp(t.dataset.p,t.value);if(t.dataset.p==='title'){S.titleAuto=false;const c=$('tAuto');if(c)c.checked=false;}
+  if(t.dataset.p==='authMode'){}upd();}
+ else if(t.dataset.a){S[t.dataset.a][+t.dataset.i][t.dataset.f]=t.value;upd();}});
+$('form').addEventListener('change',e=>{if(e.target.dataset.p==='ships'||e.target.dataset.p==='authMode')renderForm();});
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();}
+$('form').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+ if(a==='addDate')S.dates.push({ship:'',date:''});
+ else if(a==='delDate'){if(S.dates.length>1)S.dates.splice(i,1);else S.dates[0]={ship:'',date:''};}
+ else if(a==='fitShips')S.ships=String(S.dates.filter(r=>(r.ship||'').trim()||(r.date||'').trim()).length||'');
+ else if(a==='addQuote')S.quotes.push({name:'',country:'',quote:'',trans:'',fin:'',sel:'',extra:'',deliv:'',pay:''});
+ else if(a==='delQuote'){if(S.quotes.length>1)S.quotes.splice(i,1);}
+ else if(a==='addActual')S.actual.push({ship:'',spec:'',cls:'',vendor:'',amount:'',date:''});
+ else if(a==='delActual'){if(S.actual.length>1)S.actual.splice(i,1);}
+ else if(a==='saveLists'){document.querySelectorAll('[data-l]').forEach(t=>{LISTS[t.dataset.l]=t.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);});localStorage.setItem(KL,JSON.stringify(LISTS));renderDls();flash('목록을 저장했습니다');return;}
+ else if(a==='defLists'){if(confirm('목록을 기본값으로 되돌릴까요?')){LISTS=clone(DEF_LISTS);localStorage.setItem(KL,JSON.stringify(LISTS));renderDls();renderForm();}return;}
+ else if(a==='expLists'){dl('dropdown_lists.json',JSON.stringify(LISTS,null,2));return;}
+ else if(a==='impLists'){$('fLists').click();return;}
+ renderForm();});
+
+async function copyHtml(html,text){
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);return true;}catch(e){}
+ try{const el=$('preview');const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);const ok=document.execCommand('copy');sel.removeAllRanges();return ok;}catch(e){return false;}}
+$('bCopy').onclick=async()=>{const ok=await copyHtml(build(S,SET),$('preview').innerText);flash(ok?'본문을 복사했습니다. EP 본문에 Ctrl+V 하세요':'복사 실패: 미리보기를 드래그해서 복사하세요');};
+$('bCopyT').onclick=async()=>{try{await navigator.clipboard.writeText(S.title);flash('제목을 복사했습니다');}catch(e){const t=$('tInput');t.select();document.execCommand('copy');flash('제목을 복사했습니다');}};
+$('sW').onchange=e=>{SET.W=Math.max(400,Math.min(1000,parseInt(e.target.value,10)||660));e.target.value=SET.W;upd();};
+$('sMerged').onchange=e=>{SET.merged=e.target.checked;upd();};
+$('sN').onchange=e=>{SET.showN=e.target.checked;upd();};
+$('bExample').onclick=()=>{if(confirm('예시(S1826~31 기안)로 채울까요? 현재 입력은 사라집니다.')){S=example();renderForm();}};
+$('bReset').onclick=()=>{if(confirm('모든 입력칸을 비웁니다. (드롭다운 목록·표 폭·옵션은 유지) 계속할까요?')){S=blank();renderForm();}};
+$('bExp').onclick=()=>dl('purchase_draft_data.json',JSON.stringify({state:S,settings:SET},null,2));
+$('bImp').onclick=()=>$('fImp').click();
+$('fImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);S=Object.assign(blank(),o.state||o);if(o.settings)SET=Object.assign(SET,o.settings);syncSet();renderForm();flash('불러왔습니다');}catch(x){flash('파일 오류');}};r.readAsText(f);e.target.value='';};
+function syncSet(){$('sW').value=SET.W;$('sMerged').checked=SET.merged;$('sN').checked=SET.showN;applySplit(SET.split);}
+syncSet();renderDls();renderForm();
+</script>
+</body>
+</html>
