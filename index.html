@@ -45,8 +45,8 @@ button.x{padding:1px 6px;border:1px solid #c66;color:#c33;background:#fff;border
 </head>
 <body>
 <div id="bar">
-<button class="pri" id="bCopy">📋 본문 복사</button>
 <button class="pri" id="bCopyT">📝 제목 복사</button>
+<button class="pri" id="bCopy">📋 본문 복사</button>
 <label>표 폭(px) <input type="number" id="sW" min="400" max="1000"></label>
 <label>환율(원/USD) <input type="text" inputmode="numeric" id="sFx" style="width:80px"></label>
 <label><input type="checkbox" id="sMerged">"실적" 병합 헤더</label>
@@ -290,17 +290,17 @@ const mkP=(name,targets,cls,rows)=>({name,targets,cls,sched:rows.map(r=>({ship:r
 const DEF_RULES={
 project:[
 mkP('GULF ENERGY MARITIME, 74K PC','S1826/27/28/29/30/31','LR',[
-['S1826','2027-12-22','2028-05-25','2028-07-03','2028-08-21','2028-12-05'],
-['S1827','2028-02-04','2028-07-04','2028-08-21','2028-09-28','2029-01-17'],
-['S1828','2028-03-17','2028-08-22','2028-09-28','2028-11-14','2029-03-05'],
-['S1829','2028-04-27','2028-09-29','2028-11-14','2028-12-21','2029-04-11'],
+['S1826','2027-12-14','2028-05-17','2028-06-22','2028-08-07','2028-11-24'],
+['S1827','2028-01-21','2028-06-23','2028-08-07','2028-09-13','2029-01-04'],
+['S1828','2028-03-06','2028-08-08','2028-09-13','2028-10-25','2029-02-16'],
+['S1829','2028-04-11','2028-09-14','2028-10-25','2028-11-28','2029-03-23'],
 ['S1830','2028-05-19','2028-10-26','2028-11-28','2029-01-04','2029-04-26'],
 ['S1831','2028-06-23','2028-11-29','2029-01-04','2029-02-07','2029-06-04']]),
 mkP('STEELSHIPS, 50K PC','S1984/85','ABS',[
-['S1984','2027-08-13','2028-01-20','2028-03-03','2028-04-11','2028-07-03'],
-['S1985','2027-11-08','2028-04-13','2028-05-24','2028-07-03','2028-09-26']]),
+['S1984','2027-08-10','2028-01-17','2028-02-25','2028-04-04','2028-06-28'],
+['S1985','2027-11-01','2028-04-05','2028-05-16','2028-06-22','2028-09-19']]),
 mkP('JHI STEAMSHIP, 50K PC','S1989/90','ABS',[
-['S1989','2027-12-07','2028-05-17','2028-06-22','2028-08-08','2028-11-02'],
+['S1989','2027-12-07','2028-05-17','2028-06-22','2028-08-07','2028-11-02'],
 ['S1990','2028-01-14','2028-06-23','2028-08-07','2028-09-13','2028-12-08']]),
 mkP('CENTRAL GROUP, 50K PC','S1991/92/95/96','ABS',[
 ['S1991','2028-02-25','2028-08-08','2028-09-13','2028-10-25','2029-01-18'],
@@ -361,6 +361,20 @@ else Object.keys(d).forEach(f=>{if(!m[f]&&d[f])m[f]=d[f];});});
 r[k]=st;});
 return r;}
 let RULES=loadRules();
+(function(){
+const VER='sched_2nd_update';
+try{
+if(localStorage.getItem('pd_sched_ver')===VER)return;
+const fix=list=>{(list||[]).forEach(p=>{
+const d=DEF_RULES.project.find(x=>(x.name||'').trim()===(p.name||'').trim());
+if(d)p.sched=clone(d.sched);});};
+fix(RULES.project);
+saveRules();
+const od=JSON.parse(localStorage.getItem(KR_DEF));
+if(od&&Array.isArray(od.project)){fix(od.project);localStorage.setItem(KR_DEF,JSON.stringify(od));}
+localStorage.setItem('pd_sched_ver',VER);
+}catch(e){}
+})();
 const findR=(k,n)=>{n=String(n||'').trim();return n?RULES[k].find(r=>(r.name||'').trim()===n):null;};
 const findRByTarget=t=>{t=String(t||'').trim();return t?RULES.project.find(r=>(r.targets||'').trim()===t):null;};
 function uniq(a){const o=[];a.forEach(v=>{v=String(v||'').trim();if(v&&o.indexOf(v)<0)o.push(v);});return o;}
