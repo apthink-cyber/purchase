@@ -12,6 +12,11 @@ body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
 #bar button.pri{background:#ffd54f}
 #bar label{display:flex;align-items:center;gap:4px}
 #bar input[type=number]{width:70px}
+#bar .ptabs{display:flex;gap:4px}
+#bar button.ptab{background:#35557f;color:#dfe7f2}
+#bar button.ptab.on{background:#fff;color:#1f3a5f;box-shadow:inset 0 -3px 0 #ffd54f}
+#bar .sep{width:1px;height:24px;background:#6f86a6;margin:0 4px}
+#draftTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #msg{margin-left:auto;color:#ffd54f;font-weight:bold}
 #wrap{display:flex;gap:0;padding:12px;align-items:stretch}
 #form{flex:0 0 calc(50% - 6px);min-width:240px;background:#fff;padding:12px;border-radius:6px;height:calc(100vh - 70px);overflow:auto}
@@ -21,7 +26,8 @@ body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
 #prevbox{flex:1 1 0;min-width:240px;background:#fff;padding:16px;border-radius:6px;height:calc(100vh - 70px);overflow:auto}
 h3{margin:16px 0 6px;padding:4px 8px;background:#ccffcc;border-left:4px solid #2e7d32;font-size:14px}
 label.f{display:block;margin:4px 0}
-label.f span{display:block;font-size:12px;color:#555;margin-bottom:1px}
+label.f>span{display:block;font-size:12px;color:#555;margin-bottom:1px}
+label.f span.au{display:inline;color:#1565c0;font-size:11px;font-weight:normal}
 input[type=text],input:not([type]),input[type=number],textarea,select{width:100%;padding:4px 6px;border:1px solid #bbb;border-radius:3px;font-family:inherit;font-size:13px}
 textarea{resize:vertical}
 table.ft{border-collapse:collapse;width:100%;margin:4px 0}
@@ -29,22 +35,73 @@ table.ft td,table.ft th{border:1px solid #ccc;padding:2px;font-size:12px;vertica
 table.ft th{background:#f3f3f3}
 .ov{overflow-x:auto}
 .ov table.ft td input,.ov table.ft td textarea{min-width:110px}
-.rule{border:2px solid #4a7bd0;border-radius:4px;padding:6px;margin:8px 0;background:#f4f8ff}
-.rule b{font-size:12px}
-.rule table.ft td input{min-width:120px}
 button.s{padding:3px 8px;border:1px solid #888;background:#f7f7f7;border-radius:3px;cursor:pointer}
 button.x{padding:1px 6px;border:1px solid #c66;color:#c33;background:#fff;border-radius:3px;cursor:pointer}
 .hint{font-size:11px;color:#777;margin:2px 0}
-.auth{background:#fff8e1;border:1px solid #f0c36d;padding:6px;margin:4px 0;font-size:12px}
-.au{color:#1565c0;font-size:11px;font-weight:normal}
+.auth{background:#f4f5f7;border:1px solid #cfd4dc;padding:6px;margin:4px 0;font-size:12px}
+.shipbox{background:#f4f5f7;padding:4px;border:1px solid #e1e4ea;border-radius:3px}
+
+/* ---- 셀 색상 구분 ---- */
+#form .c-dd{background:#e3f0fd;border-color:#8fb6e6}
+#form .c-auto{background:#e2f5e0;border-color:#86c784}
+#form .c-def{background:#fff5c0;border-color:#dcc35a}
+.legend{position:sticky;top:-12px;z-index:3;margin:-12px -12px 10px;padding:8px 12px;background:#fff;border-bottom:1px solid #dde3ec;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.legend .lt{font-weight:bold;font-size:12px;margin-bottom:4px}
+.legend .row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#444}
+.legend .chip{display:inline-block;width:30px;height:16px;border:1px solid;border-radius:3px;vertical-align:-3px;margin-right:4px}
+.chip.c-dd{background:#e3f0fd;border-color:#8fb6e6}
+.chip.c-auto{background:#e2f5e0;border-color:#86c784}
+.chip.c-def{background:#fff5c0;border-color:#dcc35a}
+.chip.c-none{background:#fff;border-color:#bbb}
+
+/* ---- 드롭다운 ---- */
 .dd-box{position:fixed;z-index:9999;background:#fff;border:1px solid #4a7bd0;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.18);max-height:220px;overflow-y:auto;display:none;font-size:13px}
 .dd-item{padding:6px 10px;cursor:pointer;border-bottom:1px solid #f0f0f0;white-space:normal;word-break:break-word}
 .dd-item:last-child{border-bottom:0}
 .dd-item.act{background:#e8f0fe;color:#174ea6}
+.dd-sub{color:#888;font-size:11px;margin-left:6px}
+
+/* ---- 목록 관리 페이지 ---- */
+#pageRules{padding:12px;height:calc(100vh - 50px);overflow:auto}
+#rp{background:#fff;border-radius:6px;padding:14px 16px;min-height:100%}
+.rp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:2px solid #1f3a5f;padding-bottom:8px}
+.rp-head h2{margin:0 0 4px;font-size:18px;color:#1f3a5f}
+#rpCur{background:#fff4e5;border:1px solid #f0b46a;border-radius:4px;padding:6px 10px;font-size:12px}
+.rp-tools{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}
+.rp-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #c8d1de;margin-top:6px}
+.rtab{padding:8px 14px;border:1px solid #c8d1de;border-bottom:0;border-radius:6px 6px 0 0;background:#f2f5f9;cursor:pointer;font-weight:bold;color:#456;font-family:inherit;font-size:13px}
+.rtab.on{background:#fff;color:#1f3a5f;box-shadow:inset 0 3px 0 #1f3a5f;position:relative;top:1px}
+.rtab .cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#dfe6f0;font-size:11px;margin-left:4px}
+.rp-search{display:flex;gap:8px;align-items:center;margin:10px 0}
+.rp-search input{max-width:340px}
+.rule{border:2px solid #4a7bd0;border-radius:4px;padding:8px;margin:8px 0;background:#f4f8ff}
+.rule>b{font-size:13px}
+.rtbl{overflow:auto;max-height:calc(100vh - 290px);margin:6px 0;background:#fff;border:1px solid #ccd}
+table.rt{border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0}
+table.rt th,table.rt td{border:0;border-right:1px solid #dde;border-bottom:1px solid #dde;padding:3px}
+table.rt thead th{position:sticky;top:0;z-index:2;background:#eef2f8;font-size:12px;padding:6px 3px}
+table.rt .stk0{position:sticky;left:0;z-index:1;background:#fff}
+table.rt .stk1{position:sticky;left:40px;z-index:1;background:#fff;box-shadow:2px 0 0 #c8d1de}
+table.rt thead .stk0,table.rt thead .stk1{z-index:3;background:#eef2f8}
+table.rt td.no{text-align:center;color:#666;vertical-align:middle}
+table.rt textarea.ta{resize:none;overflow:hidden;min-height:28px;line-height:1.4;padding:4px 6px;display:block}
+table.rt textarea.num{text-align:right}
+table.rt tr.cur td{background:#fff4e5}
+table.rt tr.cur td.no{box-shadow:inset 3px 0 0 #f08c00}
+.badge{display:inline-block;background:#f08c00;color:#fff;border-radius:8px;padding:0 5px;font-size:10px;margin-left:3px;vertical-align:1px}
+.blk{margin:10px 0}
+.blk-h{font-weight:bold;margin-bottom:2px}
+.blk.cur .blk-h{color:#b45f00}
+table.sc{border-collapse:separate;border-spacing:0;margin:0}
+table.sc th{position:sticky;top:0;background:#eef2f8;z-index:1}
+table.sc input{min-width:100px}
 </style>
 </head>
 <body>
 <div id="bar">
+<div class="ptabs"><button class="ptab" id="tabForm">📝 기안 작성</button><button class="ptab" id="tabRules">⚙️ 목록 관리</button></div>
+<span class="sep"></span>
+<span id="draftTools">
 <button class="pri" id="bCopyT">📝 제목 복사</button>
 <button class="pri" id="bCopy">📋 본문 복사</button>
 <label>표 폭(px) <input type="number" id="sW" min="400" max="1000"></label>
@@ -56,13 +113,39 @@ button.x{padding:1px 6px;border:1px solid #c66;color:#c33;background:#fff;border
 <button id="bExp">JSON 저장</button>
 <button id="bImp">JSON 불러오기</button>
 <input type="file" id="fImp" accept=".json" style="display:none">
+</span>
 <span id="msg"></span>
 </div>
+
+<div id="pageForm">
 <div id="wrap">
 <div id="form"></div>
 <div id="resizer" title="드래그하여 좌우 비율 조절 (더블클릭 시 50:50 복원)"></div>
 <div id="prevbox"><div id="preview"></div></div>
 </div>
+</div>
+
+<div id="pageRules" style="display:none">
+<div id="rp">
+<div class="rp-head">
+<div><h2>⚙️ 드롭다운 목록 관리</h2>
+<div class="hint">각 표의 첫 열이 기안 작성 화면의 드롭다운 목록이 되고, 선택하면 나머지 열 값이 자동 입력됩니다. 수정 즉시 저장되며, 빈칸은 자동 입력하지 않습니다.</div></div>
+<div id="rpCur"></div>
+</div>
+<div class="rp-tools">
+<button class="s" data-act="goForm">← 기안 작성으로</button>
+<button class="s" data-act="expRules">목록 내보내기</button>
+<button class="s" data-act="impRules">목록 가져오기</button>
+<button class="s" data-act="setDefRules">현재 목록을 기본값으로 저장</button>
+<button class="s" data-act="defRules">전체 기본값 복원</button>
+<input type="file" id="fRules" accept=".json" style="display:none">
+</div>
+<div class="rp-tabs" id="rpTabs"></div>
+<div class="rp-search"><input id="rSearch" placeholder="🔍 현재 탭에서 검색 (업체명 · 코드 · 호선 등)" autocomplete="off"><span id="rCount" class="hint"></span></div>
+<div id="rpBody"></div>
+</div>
+</div>
+
 <script>
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const escBr=s=>esc(s).replace(/\r?\n/g,'<br>');
@@ -106,17 +189,20 @@ try{t.setSelectionRange(i,i);}catch(e){}}
 
 const PAY_Z='당사 정기지불 (영세율, 입고마감 60일 결제)',PAY_G='당사 정기지불 (일반세율, 입고마감 60일 결제)',PAY_L='L/C 100% (선적 30일전 개설)';
 const ATTACH_DEF='구매견적서 R0, 구매사양서 R0, 기술검토서 R0';
+const INTRO_DEF='표제 관련, 하기와 같이 품의드리오니 재가 바랍니다.';
 const emptyB=()=>({A:'',B:'',C:''});
 const emptyAct=()=>({ship:'',proj:'',cls:'',vendor:'',amount:'',date:''});
 const emptyQ=()=>({name:'',country:'',quote:'',trans:'',fin:'',sel:'',extra:'',deliv:'',pay:''});
-function blank(){return{title:'',titleAuto:true,intro:'표제 관련, 하기와 같이 품의드리오니 재가 바랍니다.',
+function blank(){return{title:'',titleAuto:true,intro:INTRO_DEF,
 project:'',targets:'',vendor:'',item:'',code:'',unit:'',ships:'',maker:'N/A',extra:'N/A',addB:'N/A',
 budget:{base:emptyB(),extra:emptyB(),add:emptyB()},
 pay:'',finNote:'',finAuto:true,delivery:'당사 도착도',subTarget:'',subLink:'',dates:[{ship:'',date:''}],
 quotes:[emptyQ(),emptyQ()],
 notes:'',transBasis:'',finBasis:'',
 actual:[emptyAct(),emptyAct()],
-authMode:'auto',attach:ATTACH_DEF};}
+authMode:'auto',attach:ATTACH_DEF,_auto:{}};}
+/* 기본값(노란색) 판단 기준 */
+const DEFV={intro:INTRO_DEF,maker:'N/A',extra:'N/A',addB:'N/A',delivery:'당사 도착도',authMode:'auto',attach:ATTACH_DEF};
 function nowYM(){const d=new Date();return "'"+String(d.getFullYear()).slice(2)+'.'+String(d.getMonth()+1).padStart(2,'0');}
 function expandShips(t){
 const toks=String(t||'').split('/').map(x=>x.trim()).filter(Boolean);
@@ -152,6 +238,7 @@ if(!s.dates||!s.dates.length)s.dates=[{ship:'',date:''}];
 ['base','extra','add'].forEach(k=>{s.budget[k]=Object.assign(emptyB(),s.budget[k]||{});['A','B','C'].forEach(c=>{s.budget[k][c]=fmtNum(s.budget[k][c]);});});
 s.quotes.forEach(q=>['quote','trans','fin','sel','extra'].forEach(f=>{q[f]=fmtNum(q[f]);}));
 s.actual.forEach(a=>{a.amount=fmtNum(a.amount);});
+if(!s._auto||typeof s._auto!=='object')s._auto={};
 return Object.assign(b,s);}
 function mkTitle(s){const p=['[개별계약-신규]'];const t=(s.targets||'').trim(),pr=(s.project||'').trim(),it=(s.item||'').trim();
 if(t)p.push(t);if(pr)p.push('('+pr+')');if(it)p.push(it);p.push('구매의 건');return p.join(' ');}
@@ -278,11 +365,11 @@ const au=authority(s);
 h+=HD('Ⅴ. 위임전결권한규정 표기');
 h+=P('<b>1. 전결권 : '+esc(au.role)+'</b>');
 h+=P('<b>2. 위임전결권한규정표 : </b>'+esc(au.text));
-if(s.attach)h+=P('※ 첨부 : '+esc(s.attach));
+if(s.attach){h+=P('&nbsp;');h+=P('※ 첨부 : '+esc(s.attach));}
 return '<div style="'+F+'">'+h+'</div>';}
 
 /* ---------------- 기본 목록 ---------------- */
-const KS='pd_state_v13',KSET='pd_set_v13',KR='pd_rules_v13',KR_DEF='pd_rules_def_v13';
+const KS='pd_state_v13',KSET='pd_set_v13',KR='pd_rules_v13',KR_DEF='pd_rules_def_v13',KRTAB='pd_rtab_v13';
 const clone=o=>JSON.parse(JSON.stringify(o));
 const mkV=(name,pay,country,o)=>Object.assign({name,pay,country,subTarget:'',subLink:'',unit:'USD/척',delivery:'당사 도착도',trans:'',transBasis:'',fin:'',finBasis:''},o||{});
 const dd=s=>"'"+s.slice(2).replace(/-/g,'.');
@@ -333,10 +420,14 @@ delivery:['당사 도착도','당사 안벽도','FOB','CIF','CFR','EXW','DDP'],
 subTarget:['대상 (중소기업)','비대상 (대기업)','비대상 (중견기업)','비대상 (해외업체)','비대상 (소액계약 - 1억원 이하)','비대상 (단기계약 - 90일 이내)'],
 subLink:['미연동 (구매품의 완료 후 하도급대금 미연동 계약서 체결 예정)','미연동 (주요 원재료 비중 10% 미만)','연동 (하도급대금 연동 계약서 체결 예정)','해당없음 (연동제 비대상)']};
 let BASE=clone(DEF_BASE);
+/* 열 정의: [필드, 제목, 형식(sel|n|''), 폭(px)] */
 const RT={
-project:{title:'① 프로젝트 ↔ 대상호선 · 선급 · 선표 정보',cols:[['name','프로젝트 (Ⅰ-1)'],['targets','대상호선 (Ⅰ-2)'],['cls','선급 (Ⅳ 실적 1열)']]},
-item:{title:'② 계약품목 → 예산코드 · 납기 기준',cols:[['name','계약품목 (Ⅰ-4)'],['code','예산코드 (Ⅰ-5)'],['base','납기 기준','sel'],['days','±DAY (예: +30, -15)']]},
-vendor:{title:'③ 계약업체 → 지불조건 · 국가 · 단위 · 인도조건 · 대상/연동 · 운송/금융',cols:[['name','계약업체 (Ⅰ-3)'],['unit','단위 (Ⅰ)'],['pay','지불조건 (Ⅱ-1, 견적)'],['delivery','인도조건 (Ⅱ-2, 견적)'],['subTarget','3-가. 대상 여부 (Ⅱ)'],['subLink','3-나. 연동 여부 (Ⅱ)'],['country','국가 (Ⅲ 견적)'],['trans','운송비용 (Ⅲ 견적)','n'],['transBasis','운송비용 산출기준 (Ⅲ-2)'],['fin','금융비용 (Ⅲ 견적)','n'],['finBasis','금융비용 산출기준 (Ⅲ-3)']]}};
+project:{title:'① 프로젝트 ↔ 대상호선 · 선급',hint:'프로젝트 또는 대상호선을 선택하면 서로 자동 입력되고, 선급은 Ⅳ 실적 내역에 들어갑니다. 대상호선의 각 호선은 Ⅳ 실적 내역의 호선 드롭다운에도 표시됩니다.',
+cols:[['name','프로젝트 (Ⅰ-1)','',300],['targets','대상호선 (Ⅰ-2)','',240],['cls','선급 (Ⅳ 실적)','',100]]},
+item:{title:'③ 계약품목 → 예산코드 · 납기 기준',hint:'납기 기준은 ② 선표 탭의 날짜(SC/KL/FO/LC/DL)에 ±DAY를 더해 Ⅱ-4 납기일자를 계산합니다.',
+cols:[['name','계약품목 (Ⅰ-4)','',320],['code','예산코드 (Ⅰ-5)','',220],['base','납기 기준','sel',110],['days','±DAY (예: +30, -15)','',130]]},
+vendor:{title:'④ 계약업체 → 지불조건 · 국가 · 단위 · 인도조건 · 대상/연동 · 운송/금융',hint:'업체를 선택하면 Ⅰ · Ⅱ 페이지의 거래조건과 견적 비교 열(국가 · 운송비용 · 금융비용 · 인도조건 · 지불조건)이 자동 입력됩니다. 긴 문구는 칸 안에서 자동 줄바꿈됩니다.',
+cols:[['name','계약업체 (Ⅰ-3)','',200],['unit','단위 (Ⅰ)','',80],['pay','지불조건 (Ⅱ-1, 견적)','',200],['delivery','인도조건 (Ⅱ-2, 견적)','',110],['subTarget','3-가. 대상 여부 (Ⅱ)','',150],['subLink','3-나. 연동 여부 (Ⅱ)','',215],['country','국가 (Ⅲ 견적)','',80],['trans','운송비용 (Ⅲ 견적)','n',80],['transBasis','운송비용 산출기준 (Ⅲ-2)','',180],['fin','금융비용 (Ⅲ 견적)','n',75],['finBasis','금융비용 산출기준 (Ⅲ-3)','',190]]}};
 const blankOf=k=>k==='vendor'?mkV('','',''):(k==='project'?{name:'',targets:'',cls:'',sched:[]}:{name:'',code:'',base:'',days:''});
 function normalizeRules(o){const r=clone(DEF_RULES);
 if(o)['project','item','vendor'].forEach(k=>{if(!Array.isArray(o[k]))return;
@@ -377,9 +468,13 @@ localStorage.setItem('pd_sched_ver',VER);
 })();
 const findR=(k,n)=>{n=String(n||'').trim();return n?RULES[k].find(r=>(r.name||'').trim()===n):null;};
 const findRByTarget=t=>{t=String(t||'').trim();return t?RULES.project.find(r=>(r.targets||'').trim()===t):null;};
+function projByShip(sh){sh=String(sh||'').trim();if(!sh)return null;
+return RULES.project.find(p=>expandShips(p.targets).indexOf(sh)>=0||(p.sched||[]).some(x=>x.ship===sh))||null;}
 function uniq(a){const o=[];a.forEach(v=>{v=String(v||'').trim();if(v&&o.indexOf(v)<0)o.push(v);});return o;}
+function shipList(){const o=[],seen={};
+RULES.project.forEach(p=>expandShips(p.targets).forEach(sh=>{if(!seen[sh]){seen[sh]=1;o.push({v:sh,sub:p.name});}}));return o;}
 function ruleLists(){const V=RULES.vendor,P=RULES.project;return{
-project:uniq(P.map(r=>r.name)),target:uniq(P.map(r=>r.targets)),cls:uniq(P.map(r=>r.cls).concat(BASE.cls)),
+project:uniq(P.map(r=>r.name)),target:uniq(P.map(r=>r.targets)),cls:uniq(P.map(r=>r.cls).concat(BASE.cls)),ship:shipList(),
 item:uniq(RULES.item.map(r=>r.name)),code:uniq(RULES.item.map(r=>r.code)),
 vendor:uniq(V.map(r=>r.name)),unit:uniq(V.map(r=>r.unit).concat(BASE.unit)),pay:uniq(V.map(r=>r.pay).concat(BASE.pay)),
 delivery:uniq(V.map(r=>r.delivery).concat(BASE.delivery)),subTarget:uniq(V.map(r=>r.subTarget).concat(BASE.subTarget)),
@@ -414,18 +509,29 @@ const row=(pr.sched||[]).find(x=>x.ship===sh);
 if(!row)return;
 const b=parseD(row[ir.base]);
 if(b==null)return;
-r.date=fmtD(b+d*86400000);n++;});
+setA(r,'date',fmtD(b+d*86400000));n++;});
 return n;}
 function dateInfoText(){
 const c=curRules();
-if(!c.ir||!c.ir.base)return '선택한 품목에 납기 기준이 없어 자동 계산하지 않습니다. (목록 관리 ②에서 설정)';
-return '납기 기준: '+c.ir.base+' '+(c.ir.days||'±0')+'일'+(c.pr?'':' / 해당 프로젝트의 선표 정보 없음 (목록 관리 ①)');}
+if(!c.ir||!c.ir.base)return '선택한 품목에 납기 기준이 없어 자동 계산하지 않습니다. (목록 관리 ③ 계약품목 탭에서 설정)';
+return '납기 기준: '+c.ir.base+' '+(c.ir.days||'±0')+'일'+(c.pr?'':' / 해당 프로젝트의 선표 정보 없음 (목록 관리 ② 선표 탭)');}
 
+/* ---------------- 상태 ---------------- */
+const HAD_STATE=(()=>{try{return !!localStorage.getItem(KS);}catch(e){return false;}})();
 let S=migrate(Object.assign(example(),(()=>{try{return JSON.parse(localStorage.getItem(KS))||{};}catch(e){return {};}})()));
 let SET=Object.assign({W:660,merged:true,showN:true,split:50,fx:1300},(()=>{try{return JSON.parse(localStorage.getItem(KSET))||{};}catch(e){return {};}})());
+let RTAB=(()=>{try{return localStorage.getItem(KRTAB)||'project';}catch(e){return 'project';}})();
+if(['project','sched','item','vendor'].indexOf(RTAB)<0)RTAB='project';
+let PAGE='form';
 const $=id=>document.getElementById(id);
 function getp(p){return p.split('.').reduce((o,k)=>o[k],S);}
 function setp(p,v){const a=p.split('.');const l=a.pop();a.reduce((o,k)=>o[k],S)[l]=v;}
+function parentOf(p){const a=p.split('.');const f=a.pop();return{o:a.reduce((o,k)=>o[k],S),f};}
+/* 자동 입력 표시(녹색) */
+function setA(o,f,v){if(!o)return;o[f]=v;if(!o._auto||typeof o._auto!=='object')o._auto={};
+if(String(v==null?'':v).trim())o._auto[f]=1;else delete o._auto[f];}
+function clearAuto(o,f){if(o&&o._auto)delete o._auto[f];}
+const isAuto=(o,f)=>!!(o&&o._auto&&o._auto[f]&&String(o[f]==null?'':o[f]).trim());
 function flash(t){const m=$('msg');m.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>m.textContent='',3000);}
 function save(){try{localStorage.setItem(KS,JSON.stringify(S));localStorage.setItem(KSET,JSON.stringify(SET));}catch(e){}}
 function saveRules(){try{localStorage.setItem(KR,JSON.stringify(RULES));}catch(e){}}
@@ -445,36 +551,58 @@ r.addEventListener('dblclick',()=>{applySplit(50);save();flash('좌우 비율을
 /* ---------------- 자동 입력 로직 ---------------- */
 function syncDates(){
 const ships=expandShips(S.targets);if(!ships.length)return;
-const old={};S.dates.forEach(r=>{if(r.ship)old[r.ship]=r.date;});
-S.dates=ships.map(sh=>({ship:sh,date:old[sh]||''}));
-S.ships=String(ships.length);}
+const old={};S.dates.forEach(r=>{if(r.ship)old[r.ship]=r;});
+S.dates=ships.map(sh=>{const o=old[sh];const n={ship:sh,date:o?o.date:'',_auto:o&&o._auto?Object.assign({},o._auto):{}};setA(n,'ship',sh);return n;});
+setA(S,'ships',String(ships.length));}
 function applyProject(r){if(!r)return;
-if(r.targets){S.targets=r.targets;syncDates();}
-if(r.cls&&S.actual[0])S.actual[0].cls=r.cls;}
+if(r.targets){setA(S,'targets',r.targets);syncDates();}
+if(r.cls&&S.actual[0])setA(S.actual[0],'cls',r.cls);}
 function applyTarget(r){if(!r)return;
-if(r.name)S.project=r.name;
-if(r.cls&&S.actual[0])S.actual[0].cls=r.cls;}
+if(r.name)setA(S,'project',r.name);
+if(r.cls&&S.actual[0])setA(S.actual[0],'cls',r.cls);}
 function applyVendor(r){if(!r)return;
-['pay','unit','delivery','subTarget','subLink','transBasis','finBasis'].forEach(f=>{if(r[f])S[f]=r[f];});}
+['pay','unit','delivery','subTarget','subLink','transBasis','finBasis'].forEach(f=>{if(r[f])setA(S,f,r[f]);});}
 function applyVendorQuote(q,r){if(!q||!r)return;
-if(r.country)q.country=r.country;q.trans=fmtNum(r.trans||'');q.fin=fmtNum(r.fin||'');}
+if(r.country)setA(q,'country',r.country);
+setA(q,'trans',fmtNum(r.trans||''));setA(q,'fin',fmtNum(r.fin||''));
+if(r.delivery)setA(q,'deliv',r.delivery);
+if(r.pay)setA(q,'pay',r.pay);}
+/* Ⅳ 실적: 호선 ↔ 프로젝트 · 선급 */
+function fillActual(a,f){if(!a)return false;
+if(f==='ship'){const pr=projByShip(a.ship);if(!pr)return false;
+setA(a,'proj',pr.name);if(pr.cls)setA(a,'cls',pr.cls);return true;}
+if(f==='proj'){const pr=findR('project',a.proj);if(!pr)return false;
+const ships=expandShips(pr.targets);
+if(ships.length&&ships.indexOf(String(a.ship||'').trim())<0)setA(a,'ship',ships[0]);
+if(pr.cls)setA(a,'cls',pr.cls);return true;}
+return false;}
 function syncActual0(){
 const a=S.actual[0];if(!a)return;
-const sh=expandShips(S.targets)[0];if(sh)a.ship=sh;
-a.proj=S.project;a.vendor=S.vendor;
-const t=budgetCalc(S,1).t1;a.amount=t&&has(t.C)?fmt(t.C):'';
-if(!a.date)a.date=nowYM();}
+const sh=expandShips(S.targets)[0];if(sh)setA(a,'ship',sh);
+setA(a,'proj',S.project);setA(a,'vendor',S.vendor);
+const pr=curRules().pr;if(pr&&pr.cls)setA(a,'cls',pr.cls);
+const t=budgetCalc(S,1).t1;setA(a,'amount',t&&has(t.C)?fmt(t.C):'');
+if(!a.date)setA(a,'date',nowYM());}
 function syncQ0(){
 const q=S.quotes[0];if(!q)return;
-q.name=S.vendor;q.deliv=S.delivery;q.pay=S.pay;
-const t=budgetCalc(S,1).t1;q.quote=t&&has(t.C)?fmt(t.C):'';}
+setA(q,'name',S.vendor);setA(q,'deliv',S.delivery);setA(q,'pay',S.pay);
+const t=budgetCalc(S,1).t1;setA(q,'quote',t&&has(t.C)?fmt(t.C):'');}
+function reapplyAll(){
+const pr=findR('project',S.project)||findRByTarget(S.targets);if(pr)applyProject(pr);
+const ir=findR('item',S.item);if(ir&&ir.code)setA(S,'code',ir.code);
+autoDates();
+const vr=findR('vendor',S.vendor);if(vr)applyVendor(vr);
+syncQ0();if(vr)applyVendorQuote(S.quotes[0],vr);
+syncActual0();
+S.quotes.forEach((q,i)=>{if(i){const r=findR('vendor',q.name);if(r)applyVendorQuote(q,r);}});
+S.actual.forEach((a,i)=>{if(i)fillActual(a,'ship');});}
 function finCalc(){const t=budgetCalc(S,1).t1;if(!t||!has(t.C))return null;
 const n=shipCount(S),total=t.C*n,krw=/KRW|원/i.test(S.unit||'');const won=krw?total:total*SET.fx;
 return{C:t.C,n,total,krw,won,ok:won>=1e8};}
 function todayStr(){const d=new Date(),p=x=>String(x).padStart(2,'0');
 return "'"+String(d.getFullYear()).slice(2)+'.'+p(d.getMonth()+1)+'.'+p(d.getDate());}
 
-/* ---------------- 폼 ---------------- */
+/* ---------------- 기안 작성 폼 ---------------- */
 const L=(l,p,list,au)=>'<label class="f"><span>'+l+(au?' <span class="au">(목록 관리에서 자동 입력)</span>':'')+'</span><input data-p="'+p+'" '+(list?'data-list="'+list+'"':'')+' value="'+esc(getp(p))+'" autocomplete="off"></label>';
 const T=(l,p,r)=>'<label class="f"><span>'+l+'</span><textarea data-p="'+p+'" rows="'+(r||2)+'">'+esc(getp(p))+'</textarea></label>';
 function arrGrid(arr,fields,delAct,addAct,addLabel){
@@ -488,36 +616,21 @@ function datesHtml(){
 let h='<table class="ft"><tr><th>#</th><th>호선</th><th>납기일</th><th></th></tr>';
 S.dates.forEach((r,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input data-a="dates" data-i="'+i+'" data-f="ship" value="'+esc(r.ship)+'"></td><td><input data-a="dates" data-i="'+i+'" data-f="date" value="'+esc(r.date)+'"></td><td><button class="x" data-act="delDate" data-i="'+i+'">X</button></td></tr>';});
 return h+'</table>';}
-function schedInner(){
-let h='<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #4a7bd0"><b>선표 정보 (호선별 SC / KL / FO / LC / DL)</b>'+
-'<div class="hint">날짜 형식: \'28.01.28 또는 2028-01-28. 호선 행은 위 표의 대상호선에서 자동 생성됩니다. (대상호선 입력 후 칸을 벗어나면 갱신)</div>';
-RULES.project.forEach((r,i)=>{
-if(!r.sched||!r.sched.length)return;
-h+='<div style="margin-top:6px"><b>'+esc(r.name||'(프로젝트명 없음)')+'</b></div><div class="ov"><table class="ft"><tr><th>호선</th>'+SCH.map(k=>'<th>'+k+'</th>').join('')+'</tr>';
-r.sched.forEach((x,j)=>{
-h+='<tr><td style="text-align:center">'+esc(x.ship)+'</td>'+SCH.map(k=>'<td><input data-sc="'+i+'" data-j="'+j+'" data-f="'+k+'" value="'+esc(x[k])+'" placeholder="YY.MM.DD" autocomplete="off"></td>').join('')+'</tr>';});
-h+='</table></div>';});
-return h+'</div>';}
-function ruleHtml(k){
-const rt=RT[k];
-if(k==='project')RULES.project.forEach(ensureSched);
-let h='<div class="rule"><b>'+rt.title+'</b><div class="ov"><table class="ft"><tr>'+rt.cols.map(c=>'<th>'+c[1]+'</th>').join('')+'<th></th></tr>';
-RULES[k].forEach((r,i)=>{
-h+='<tr>'+rt.cols.map(c=>{
-const at='data-r="'+k+'" data-i="'+i+'" data-f="'+c[0]+'"';
-if(c[2]==='sel')return '<td><select '+at+'>'+['','SC','KL','FO','LC','DL'].map(o=>'<option value="'+o+'"'+((r[c[0]]||'')===o?' selected':'')+'>'+(o||'(없음)')+'</option>').join('')+'</select></td>';
-return '<td><input '+at+(c[2]==='n'?' data-n="1"':'')+(c[0]==='days'?' placeholder="+30 / -15"':'')+' value="'+esc(r[c[0]])+'" autocomplete="off"></td>';
-}).join('')+'<td><button class="x" data-act="delRule" data-k="'+k+'" data-i="'+i+'">X</button></td></tr>';});
-h+='</table></div><button class="s" data-act="addRule" data-k="'+k+'">➕ 행 추가</button>';
-if(k==='project')h+=schedInner();
-return h+'</div>';}
+function legendHtml(){
+return '<div class="legend"><div class="lt">🎨 입력칸 색상 안내</div><div class="row">'+
+'<span><i class="chip c-dd"></i><b>연한 파란색</b> : 드롭다운 목록에서 선택하는 칸</span>'+
+'<span><i class="chip c-auto"></i><b>연한 녹색</b> : 드롭다운 선택에 따라 자동 입력된 칸 (직접 수정하면 해제)</span>'+
+'<span><i class="chip c-def"></i><b>노란색</b> : 기본값이 입력되어 있는 칸</span>'+
+'<span><i class="chip c-none"></i><b>흰색</b> : 직접 입력하는 칸</span>'+
+'</div></div>';}
 function renderForm(){
-let h='';
+const fm=$('form'),sc=fm.scrollTop;
+let h=legendHtml();
 h+='<label class="f"><span>제목 <label style="display:inline"><input type="checkbox" id="tAuto" '+(S.titleAuto?'checked':'')+'> 자동 입력 ([개별계약-신규] 대상호선 (프로젝트) 계약품목 구매의 건)</label></span><input id="tInput" data-p="title" value="'+esc(S.title)+'"></label>';
 h+=T('도입 문구','intro',2);
 h+='<h3>Ⅰ. 구매 및 예산 내역</h3>';
 h+=L('1. 프로젝트','project','project',1)+L('2. 대상호선','targets','target',1)+L('3. 계약업체','vendor','vendor',1)+L('4. 계약품목','item','item',1)+L('5. 예산내역(예산코드)','code','code')+L('단위','unit','unit',1);
-h+='<label class="f" style="background:#fff8c4;padding:4px"><span>척 수 (대상호선 입력 시 자동 계산, 비우면 납기일자 줄 수로 계산, 현재 <b id="shipN">'+shipCount(S)+'</b>척)</span><input type="number" min="1" data-p="ships" value="'+esc(S.ships)+'"></label>';
+h+='<label class="f shipbox"><span>척 수 (대상호선 입력 시 자동 계산, 비우면 납기일자 줄 수로 계산, 현재 <b id="shipN">'+shipCount(S)+'</b>척)</span><input type="number" min="1" data-p="ships" value="'+esc(S.ships)+'"></label>';
 h+='<table class="ft"><tr><th>구분</th><th>총 예산(A)</th><th>기 실적(B)</th><th>금번 품의액(C)</th></tr>';
 [['base','기준예산 (건조예산)'],['extra','EXTRA/CREDIT'],['add','추가 예산']].forEach(r=>{
 h+='<tr><th>'+r[1]+'</th>'+['A','B','C'].map(c=>'<td><input data-n="1" data-p="budget.'+r[0]+'.'+c+'" value="'+esc(S.budget[r[0]][c])+'"></td>').join('')+'</tr>';});
@@ -530,29 +643,40 @@ h+=L('2. 인도조건','delivery','delivery',1)+L('3-가. 대상 여부','subTar
 h+='<b>4. 납기일자</b><div id="datesBox">'+datesHtml()+'</div><button class="s" data-act="addDate">➕ 호선 추가</button> <button class="s" data-act="fitShips">척 수를 줄 수에 맞춤</button> <button class="s" data-act="calcDates">🔄 납기 자동 계산</button><div class="hint" id="dateInfo"></div>';
 h+='<h3>Ⅲ. 견적 비교</h3>';
 h+=arrGrid('quotes',[['name','업체명','vendor'],['country','국가'],['quote','견적금액',null,false,true],['trans','운송비용',null,false,true],['fin','금융비용',null,false,true],['sel','업체선정',null,false,true],['extra','추가비용',null,false,true],['deliv','인도조건','delivery'],['pay','지불조건','pay',true]],'delQuote','addQuote','업체 열 추가');
-h+='<div class="hint">1열은 Ⅰ · Ⅱ 값으로 자동 입력됩니다. 업체명을 선택하면 해당 열의 국가 · 운송비용 · 금융비용이 목록 관리 ③에서 자동 입력됩니다.</div>';
+h+='<div class="hint">1열은 Ⅰ · Ⅱ 값으로 자동 입력됩니다. 2열부터는 업체명을 선택하면 국가 · 운송비용 · 금융비용 · 인도조건 · 지불조건이 목록 관리 ④ 계약업체 탭에서 자동 입력됩니다.</div>';
 h+=T('1. 견적 특이사항 (한 줄에 하나, 가 · 나 · 다 자동)','notes',4)+L('2. 운송비용 산출기준','transBasis','transBasis',1)+L('3. 금융비용 산출기준','finBasis','finBasis',1);
-h+='<h3>Ⅳ. 실적 내역</h3><div class="hint">첫 번째 열은 본 품의 기준으로 자동 입력됩니다(선급은 목록 관리 ①).</div>';
-h+=arrGrid('actual',[['ship','호선'],['proj','프로젝트 (괄호 표시)','project'],['cls','선급','cls'],['vendor','계약업체','vendor'],['amount','계약금액',null,false,true],['date','계약시점']],'delActual','addActual','호선 열 추가');
+h+='<h3>Ⅳ. 실적 내역</h3><div class="hint">첫 번째 열은 본 품의 기준으로 자동 입력됩니다. 호선 또는 프로젝트를 선택하면 호선 · 프로젝트 · 선급이 목록 관리 ① 프로젝트 탭에서 자동 입력됩니다.</div>';
+h+=arrGrid('actual',[['ship','호선','ship'],['proj','프로젝트 (괄호 표시)','project'],['cls','선급','cls'],['vendor','계약업체','vendor'],['amount','계약금액',null,false,true],['date','계약시점']],'delActual','addActual','호선 열 추가');
 h+='<h3>Ⅴ. 위임전결권한규정 표기</h3>';
 h+='<label class="f"><span>전결권</span><select data-p="authMode">'+[['auto','자동 (품의금액 기준)'],['부문장','부문장'],['실장','실장'],['팀장','팀장']].map(o=>'<option value="'+o[0]+'"'+(S.authMode===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>';
 h+='<div class="auth" id="authInfo"></div>';
 h+=L('※ 첨부','attach');
-h+='<h3>드롭다운 목록 관리 (선택 시 자동 입력 규칙)</h3><div class="hint">표의 첫 열(①은 대상호선 포함)이 입력칸의 드롭다운 목록이 되고, 선택하면 나머지 열 값이 해당 Space에 자동 입력됩니다. 수정 즉시 저장됩니다. 빈칸은 자동 입력하지 않습니다.</div>';
-h+=ruleHtml('project')+ruleHtml('item')+ruleHtml('vendor');
-h+='<button class="s" data-act="expRules">목록 내보내기</button> <button class="s" data-act="impRules">목록 가져오기</button> <button class="s" data-act="setDefRules">현재 목록을 기본값으로 저장</button> <button class="s" data-act="defRules">전체 기본값 복원</button><input type="file" id="fRules" accept=".json" style="display:none">';
-$('form').innerHTML=h;
+h+='<h3>드롭다운 목록 관리</h3><div class="hint">프로젝트 · 선표 · 계약품목 · 계약업체 목록은 별도 페이지에서 관리합니다.</div><button class="s" data-act="goRules">⚙️ 목록 관리 페이지 열기</button>';
+fm.innerHTML=h;
 $('tAuto').onchange=e=>{S.titleAuto=e.target.checked;upd();};
 $('fAuto').onchange=e=>{S.finAuto=e.target.checked;upd();};
-$('fRules').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);['project','item','vendor'].forEach(k=>{if(Array.isArray(o[k]))RULES[k]=o[k].map(x=>Object.assign(blankOf(k),x));});saveRules();renderDls();renderForm();flash('목록을 불러왔습니다');}catch(x){flash('목록 파일 오류');}};r.readAsText(f);e.target.value='';};
-saveRules();
+fm.scrollTop=sc;
 upd();}
 let LISTS={};
 function renderDls(){LISTS=ruleLists();}
 function refreshInputs(){
 const ae=document.activeElement;
-document.querySelectorAll('#form [data-p]').forEach(el=>{if(el===ae||el.tagName==='SELECT'||el.type==='checkbox')return;const v=getp(el.dataset.p);if(el.value!==v)el.value=v;});
-document.querySelectorAll('#form [data-a]').forEach(el=>{if(el===ae)return;const v=S[el.dataset.a][+el.dataset.i][el.dataset.f];if(el.value!==v)el.value=v;});}
+document.querySelectorAll('#form [data-p]').forEach(el=>{if(el===ae||el.tagName==='SELECT'||el.type==='checkbox')return;const v=getp(el.dataset.p);if(el.value!==v)el.value=v==null?'':v;});
+document.querySelectorAll('#form [data-a]').forEach(el=>{if(el===ae)return;const r=S[el.dataset.a][+el.dataset.i];if(!r)return;const v=r[el.dataset.f];if(el.value!==v)el.value=v==null?'':v;});}
+function setCls(el,c){el.classList.remove('c-dd','c-auto','c-def');if(c)el.classList.add(c);}
+function paint(){
+document.querySelectorAll('#form [data-p]').forEach(el=>{
+if(el.type==='checkbox')return;
+const p=el.dataset.p,po=parentOf(p),o=po.o,f=po.f;
+const v=String(o[f]==null?'':o[f]).trim();
+let auto=isAuto(o,f);
+if(p==='title')auto=!!(S.titleAuto&&v);
+if(p==='finNote')auto=!!(S.finAuto&&v);
+const def=!auto&&Object.prototype.hasOwnProperty.call(DEFV,p)&&v!==''&&v===DEFV[p];
+setCls(el,auto?'c-auto':(def?'c-def':(el.dataset.list?'c-dd':'')));});
+document.querySelectorAll('#form [data-a]').forEach(el=>{
+const o=S[el.dataset.a][+el.dataset.i];if(!o)return;
+setCls(el,isAuto(o,el.dataset.f)?'c-auto':(el.dataset.list?'c-dd':''));});}
 function upd(){
 if(S.titleAuto){S.title=mkTitle(S);const t=$('tInput');if(t&&t!==document.activeElement)t.value=S.title;}
 const fc=finCalc();
@@ -564,46 +688,35 @@ const au=authority(S);const ai=$('authInfo');
 if(ai)ai.innerHTML='<b>1. 전결권 : '+esc(au.role||'(품의금액 입력 시 자동)')+'</b><br>2. 위임전결권한규정표 : '+esc(au.text);
 const sn=$('shipN');if(sn)sn.textContent=shipCount(S);
 const di=$('dateInfo');if(di)di.textContent=dateInfoText();
-$('preview').innerHTML=build(S,SET);save();}
+$('preview').innerHTML=build(S,SET);
+paint();save();}
 function afterAuto(box){if(box){const d=$('datesBox');if(d)d.innerHTML=datesHtml();}refreshInputs();upd();}
+
 $('form').addEventListener('input',e=>{const t=e.target;
 if(t.dataset.n!==undefined)liveFmt(t);
 if(t.dataset.p){const p=t.dataset.p,v=t.value;setp(p,v);
+const po=parentOf(p);clearAuto(po.o,po.f);
 if(p==='title'){S.titleAuto=false;const c=$('tAuto');if(c)c.checked=false;}
 if(p==='finNote'){S.finAuto=false;const c=$('fAuto');if(c)c.checked=false;}
 let box=false;
 if(p==='project'){const r=findR('project',v);if(r){applyProject(r);autoDates();box=true;}}
 if(p==='targets'){const r=findRByTarget(v);if(r)applyTarget(r);syncDates();autoDates();box=true;}
-if(p==='item'){const r=findR('item',v);if(r&&r.code)S.code=r.code;if(autoDates())box=true;}
-if(p==='vendor'){const r=findR('vendor',v);if(r){applyVendor(r);S.vendor=v;syncQ0();applyVendorQuote(S.quotes[0],r);}}
+if(p==='item'){const r=findR('item',v);if(r&&r.code)setA(S,'code',r.code);if(autoDates())box=true;}
+if(p==='vendor'){const r=findR('vendor',v);if(r){applyVendor(r);syncQ0();applyVendorQuote(S.quotes[0],r);}}
 if(/^(project|targets|vendor)$/.test(p)||/^budget\./.test(p))syncActual0();
 if(/^(vendor|pay|delivery|unit)$/.test(p)||/^budget\./.test(p))syncQ0();
 afterAuto(box);}
-else if(t.dataset.a){const a=t.dataset.a,i=+t.dataset.i,f=t.dataset.f;S[a][i][f]=t.value;
-if(a==='quotes'&&f==='name'){const r=findR('vendor',t.value);if(r){applyVendorQuote(S.quotes[i],r);refreshInputs();}}
-upd();}
-else if(t.dataset.sc!==undefined){
-RULES.project[+t.dataset.sc].sched[+t.dataset.j][t.dataset.f]=t.value;
-saveRules();autoDates();afterAuto(true);}
-else if(t.dataset.r){const k=t.dataset.r,i=+t.dataset.i,f=t.dataset.f;RULES[k][i][f]=t.value;saveRules();renderDls();
-const r=RULES[k][i];let box=false;
-if(k==='project'){
-if((r.name||'').trim()===(S.project||'').trim()&&S.project){applyProject(r);syncActual0();box=true;}
-else if((r.targets||'').trim()===(S.targets||'').trim()&&S.targets){applyTarget(r);syncActual0();box=true;}
-}
-if(k==='item'&&(r.name||'').trim()===(S.item||'').trim()&&S.item&&r.code)S.code=r.code;
-if(k==='vendor'){const nm=(r.name||'').trim();
-if(nm&&nm===(S.vendor||'').trim()){applyVendor(r);syncQ0();}
-if(nm)S.quotes.forEach(q=>{if((q.name||'').trim()===nm)applyVendorQuote(q,r);});}
-const cur=(k==='item'&&(r.name||'').trim()===(S.item||'').trim())||(k==='project'&&((r.name||'').trim()===(S.project||'').trim()||(r.targets||'').trim()===(S.targets||'').trim()));
-if(cur&&autoDates())box=true;
-afterAuto(box);}});
+else if(t.dataset.a){const a=t.dataset.a,i=+t.dataset.i,f=t.dataset.f,row=S[a][i];
+row[f]=t.value;clearAuto(row,f);
+if(a==='quotes'&&f==='name'){const r=findR('vendor',t.value);if(r)applyVendorQuote(row,r);}
+if(a==='actual'&&(f==='ship'||f==='proj'))fillActual(row,f);
+refreshInputs();upd();}});
 $('form').addEventListener('change',e=>{const t=e.target,p=t.dataset.p;
-if(p==='ships'||p==='authMode')renderForm();
-if(t.dataset.r==='project'&&t.dataset.f==='targets')renderForm();});
+if(p==='ships'||p==='authMode')renderForm();});
 function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();}
 $('form').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
-const a=b.dataset.act,i=+b.dataset.i,k=b.dataset.k;
+const a=b.dataset.act,i=+b.dataset.i;
+if(a==='goRules'){showPage('rules');return;}
 if(a==='addDate')S.dates.push({ship:'',date:''});
 else if(a==='delDate'){if(S.dates.length>1)S.dates.splice(i,1);else S.dates[0]={ship:'',date:''};}
 else if(a==='fitShips')S.ships=String(S.dates.filter(r=>(r.ship||'').trim()||(r.date||'').trim()).length||'');
@@ -611,14 +724,132 @@ else if(a==='addQuote')S.quotes.push(emptyQ());
 else if(a==='delQuote'){if(S.quotes.length>1)S.quotes.splice(i,1);}
 else if(a==='addActual')S.actual.push(emptyAct());
 else if(a==='delActual'){if(S.actual.length>1)S.actual.splice(i,1);}
-else if(a==='addRule'){RULES[k].push(blankOf(k));saveRules();renderDls();}
 else if(a==='calcDates'){const n=autoDates();flash(n?n+'개 호선 납기를 계산했습니다':'계산 불가: 품목의 납기 기준 / 프로젝트 선표 날짜를 확인하세요');}
-else if(a==='delRule'){RULES[k].splice(i,1);saveRules();renderDls();}
-else if(a==='expRules'){dl('dropdown_rules.json',JSON.stringify(RULES,null,2));return;}
-else if(a==='impRules'){$('fRules').click();return;}
-else if(a==='setDefRules'){if(confirm('현재 목록 관리에 입력된 내용을 [전체 기본값 복원] 기준으로 저장할까요?')){saveDefaultRules();flash('현재 목록을 기본값으로 저장했습니다');}return;}
-else if(a==='defRules'){if(confirm('목록 관리의 모든 표를 기본값으로 되돌릴까요?')){RULES=getDefaultRules();BASE=clone(DEF_BASE);saveRules();renderDls();flash('드롭다운 목록을 전체 기본값으로 복원했습니다');}else return;}
 renderForm();});
+
+/* ---------------- 목록 관리 페이지 ---------------- */
+function grow(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+function growAll(root){(root||document).querySelectorAll('textarea.ta').forEach(grow);}
+function isCur(k,r){const n=(r.name||'').trim();
+if(k==='project')return (!!n&&n===(S.project||'').trim())||(!!(r.targets||'').trim()&&(r.targets||'').trim()===(S.targets||'').trim());
+if(k==='item')return !!n&&n===(S.item||'').trim();
+if(k==='vendor')return !!n&&n===(S.vendor||'').trim();
+return false;}
+const BADGE='<span class="badge">현재</span>';
+function ruleHtml(k){
+const rt=RT[k];
+const W=40+rt.cols.reduce((a,c)=>a+c[3],0)+44;
+let h='<div class="rule"><b>'+rt.title+'</b><div class="hint">'+rt.hint+'</div><div class="rtbl"><table class="ft rt" style="width:'+W+'px"><colgroup><col style="width:40px">'+
+rt.cols.map(c=>'<col style="width:'+c[3]+'px">').join('')+'<col style="width:44px"></colgroup><thead><tr><th class="stk0">#</th>'+
+rt.cols.map((c,ci)=>'<th'+(ci===0?' class="stk1"':'')+'>'+c[1]+'</th>').join('')+'<th></th></tr></thead><tbody>';
+RULES[k].forEach((r,i)=>{const cur=isCur(k,r);
+h+='<tr data-row="'+i+'"'+(cur?' class="cur"':'')+'><td class="stk0 no">'+(i+1)+(cur?BADGE:'')+'</td>'+rt.cols.map((c,ci)=>{
+const at='data-r="'+k+'" data-i="'+i+'" data-f="'+c[0]+'"';
+const tdc=ci===0?' class="stk1"':'';
+if(c[2]==='sel')return '<td'+tdc+'><select '+at+'>'+['','SC','KL','FO','LC','DL'].map(o=>'<option value="'+o+'"'+((r[c[0]]||'')===o?' selected':'')+'>'+(o||'(없음)')+'</option>').join('')+'</select></td>';
+const n=c[2]==='n';
+return '<td'+tdc+'><textarea class="ta'+(n?' num':'')+'" rows="1" '+at+(n?' data-n="1"':'')+(c[0]==='days'?' placeholder="+30 / -15"':'')+'>'+esc(r[c[0]])+'</textarea></td>';
+}).join('')+'<td style="text-align:center;vertical-align:middle"><button class="x" data-act="delRule" data-k="'+k+'" data-i="'+i+'">X</button></td></tr>';});
+h+='</tbody></table></div><button class="s" data-act="addRule" data-k="'+k+'">➕ 행 추가</button></div>';
+return h;}
+function schedHtml(){
+let h='<div class="rule"><b>② 선표 정보 (호선별 SC / KL / FO / LC / DL)</b><div class="hint">날짜 형식: \'28.01.28 또는 2028-01-28. 호선 행은 ① 프로젝트 탭의 대상호선에서 자동 생성됩니다. ③ 계약품목 탭의 납기 기준과 ±DAY로 납기일자를 계산합니다.</div>';
+RULES.project.forEach((r,i)=>{
+const cur=isCur('project',r),key=esc(((r.name||'')+' '+(r.targets||'')).toLowerCase());
+h+='<div class="blk'+(cur?' cur':'')+'" data-blk="'+i+'" data-key="'+key+'"><div class="blk-h">'+esc(r.name||'(프로젝트명 없음)')+(cur?BADGE:'')+' <span class="hint">'+esc(r.targets||'대상호선 없음')+' · 선급 '+esc(r.cls||'-')+'</span></div>';
+if(!r.sched||!r.sched.length){h+='<div class="hint">① 프로젝트 탭에서 대상호선을 입력하면 호선 행이 생성됩니다.</div></div>';return;}
+h+='<div class="ov"><table class="ft sc"><thead><tr><th style="width:80px">호선</th>'+SCH.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>';
+r.sched.forEach((x,j)=>{
+h+='<tr data-row="'+j+'" data-key="'+key+'"><td style="text-align:center;vertical-align:middle">'+esc(x.ship)+'</td>'+SCH.map(k=>'<td><input data-sc="'+i+'" data-j="'+j+'" data-f="'+k+'" value="'+esc(x[k])+'" placeholder="YY.MM.DD" autocomplete="off"></td>').join('')+'</tr>';});
+h+='</tbody></table></div></div>';});
+return h+'</div>';}
+function curSummary(){
+const v=x=>x?'<b>'+esc(x)+'</b>':'<span style="color:#999">(미입력)</span>';
+$('rpCur').innerHTML='<span class="badge">현재</span> 작성 중인 기안 : 프로젝트 '+v(S.project)+' / 품목 '+v(S.item)+' / 업체 '+v(S.vendor);}
+function renderRules(){
+RULES.project.forEach(ensureSched);
+const tabs=[['project','① 프로젝트 · 호선 · 선급',RULES.project.length],
+['sched','② 선표 (SC/KL/FO/LC/DL)',RULES.project.reduce((a,p)=>a+(p.sched||[]).length,0)],
+['item','③ 계약품목 · 예산코드 · 납기',RULES.item.length],
+['vendor','④ 계약업체 · 거래조건',RULES.vendor.length]];
+$('rpTabs').innerHTML=tabs.map(t=>'<button class="rtab'+(RTAB===t[0]?' on':'')+'" data-rtab="'+t[0]+'">'+t[1]+' <span class="cnt">'+t[2]+'</span></button>').join('');
+$('rpBody').innerHTML=RTAB==='sched'?schedHtml():ruleHtml(RTAB);
+curSummary();growAll($('rpBody'));applyFilter();}
+function updCur(){
+if(RTAB==='sched')return;
+$('rpBody').querySelectorAll('tr[data-row]').forEach(tr=>{
+const r=RULES[RTAB][+tr.dataset.row];if(!r)return;const cur=isCur(RTAB,r);
+tr.classList.toggle('cur',cur);const no=tr.querySelector('td.no');
+if(no)no.innerHTML=(+tr.dataset.row+1)+(cur?BADGE:'');});
+curSummary();}
+function applyFilter(){
+const kw=$('rSearch').value.trim().toLowerCase();let shown=0,total=0;
+$('rpBody').querySelectorAll('tr[data-row]').forEach(tr=>{total++;
+const txt=Array.from(tr.querySelectorAll('textarea,input,select')).map(x=>x.value).join(' ').toLowerCase()+' '+(tr.dataset.key||'')+' '+tr.textContent.toLowerCase();
+const ok=!kw||txt.indexOf(kw)>=0;tr.style.display=ok?'':'none';if(ok)shown++;});
+$('rpBody').querySelectorAll('[data-blk]').forEach(b=>{
+const rows=b.querySelectorAll('tr[data-row]');
+const any=!kw||(b.dataset.key||'').indexOf(kw)>=0||Array.from(rows).some(tr=>tr.style.display!=='none');
+b.style.display=any?'':'none';});
+$('rCount').textContent=kw?('검색 결과 '+shown+' / 전체 '+total+'행'):('전체 '+total+'행');
+growAll($('rpBody'));}
+$('rSearch').addEventListener('input',applyFilter);
+$('rpBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('ta'))e.preventDefault();});
+$('rpBody').addEventListener('input',e=>{const t=e.target;
+if(t.classList.contains('ta')){if(/\r?\n/.test(t.value))t.value=t.value.replace(/\r?\n/g,' ');grow(t);}
+if(t.dataset.n!==undefined)liveFmt(t);
+if(t.dataset.sc!==undefined){
+RULES.project[+t.dataset.sc].sched[+t.dataset.j][t.dataset.f]=t.value;
+saveRules();autoDates();afterAuto(true);return;}
+if(!t.dataset.r)return;
+const k=t.dataset.r,i=+t.dataset.i,f=t.dataset.f;RULES[k][i][f]=t.value;
+if(k==='project'&&f==='targets')ensureSched(RULES[k][i]);
+saveRules();renderDls();
+const r=RULES[k][i];let box=false;
+if(k==='project'){
+if((r.name||'').trim()===(S.project||'').trim()&&S.project){applyProject(r);syncActual0();box=true;}
+else if((r.targets||'').trim()===(S.targets||'').trim()&&S.targets){applyTarget(r);syncActual0();box=true;}}
+if(k==='item'&&(r.name||'').trim()===(S.item||'').trim()&&S.item&&r.code)setA(S,'code',r.code);
+if(k==='vendor'){const nm=(r.name||'').trim();
+if(nm&&nm===(S.vendor||'').trim()){applyVendor(r);syncQ0();}
+if(nm)S.quotes.forEach(q=>{if((q.name||'').trim()===nm)applyVendorQuote(q,r);});}
+const cur=(k==='item'&&(r.name||'').trim()===(S.item||'').trim())||(k==='project'&&((r.name||'').trim()===(S.project||'').trim()||(r.targets||'').trim()===(S.targets||'').trim()));
+if(cur&&autoDates())box=true;
+afterAuto(box);updCur();});
+$('pageRules').addEventListener('click',e=>{
+const tb=e.target.closest('[data-rtab]');
+if(tb){RTAB=tb.dataset.rtab;try{localStorage.setItem(KRTAB,RTAB);}catch(x){}$('rSearch').value='';renderRules();return;}
+const b=e.target.closest('[data-act]');if(!b)return;
+const a=b.dataset.act,i=+b.dataset.i,k=b.dataset.k;
+if(a==='goForm'){showPage('form');return;}
+if(a==='addRule'){RULES[k].push(blankOf(k));saveRules();renderDls();$('rSearch').value='';renderRules();
+const rows=$('rpBody').querySelectorAll('tr[data-row]');const last=rows[rows.length-1];
+if(last){last.scrollIntoView({block:'center'});const f=last.querySelector('textarea,input');if(f)f.focus();}
+flash('행을 추가했습니다');return;}
+if(a==='delRule'){const nm=(RULES[k][i]&&RULES[k][i].name)||'(이름 없음)';
+if(!confirm((i+1)+'번 행 "'+nm+'"을(를) 삭제할까요?'))return;
+RULES[k].splice(i,1);saveRules();renderDls();renderRules();flash('삭제했습니다');return;}
+if(a==='expRules'){dl('dropdown_rules.json',JSON.stringify(RULES,null,2));return;}
+if(a==='impRules'){$('fRules').click();return;}
+if(a==='setDefRules'){if(confirm('현재 목록 관리에 입력된 내용을 [전체 기본값 복원] 기준으로 저장할까요?')){saveDefaultRules();flash('현재 목록을 기본값으로 저장했습니다');}return;}
+if(a==='defRules'){if(confirm('목록 관리의 모든 표를 기본값으로 되돌릴까요?')){RULES=getDefaultRules();BASE=clone(DEF_BASE);saveRules();renderDls();renderRules();flash('드롭다운 목록을 전체 기본값으로 복원했습니다');}return;}});
+$('fRules').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);['project','item','vendor'].forEach(k=>{if(Array.isArray(o[k]))RULES[k]=o[k].map(x=>Object.assign(blankOf(k),x));});saveRules();renderDls();renderRules();flash('목록을 불러왔습니다');}catch(x){flash('목록 파일 오류');}};r.readAsText(f);e.target.value='';};
+window.addEventListener('resize',()=>{if(PAGE==='rules')growAll($('rpBody'));});
+
+/* ---------------- 페이지 전환 ---------------- */
+function showPage(p){
+PAGE=p==='rules'?'rules':'form';
+const box=document.querySelector('.dd-box');if(box)box.style.display='none';
+$('pageForm').style.display=PAGE==='form'?'':'none';
+$('pageRules').style.display=PAGE==='rules'?'':'none';
+$('draftTools').style.display=PAGE==='form'?'':'none';
+$('tabForm').classList.toggle('on',PAGE==='form');
+$('tabRules').classList.toggle('on',PAGE==='rules');
+try{history.replaceState(null,'',PAGE==='rules'?'#rules':location.pathname+location.search);}catch(e){}
+if(PAGE==='rules')renderRules();else renderForm();}
+$('tabForm').onclick=()=>showPage('form');
+$('tabRules').onclick=()=>showPage('rules');
+window.addEventListener('hashchange',()=>showPage(location.hash==='#rules'?'rules':'form'));
 
 /* ---------------- 커스텀 드롭다운 팝업 ---------------- */
 (function(){
@@ -626,159 +857,97 @@ renderForm();});
   const box = document.createElement('div');
   box.className = 'dd-box';
   document.body.appendChild(box);
-
   let curInput = null;
   let activeIdx = -1;
-
   const isDropTarget = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.dataset.list;
   const getItems = () => Array.from(box.querySelectorAll('.dd-item'));
-
-  function hideList() {
-    box.style.display = 'none';
-    activeIdx = -1;
-  }
-
+  const norm = o => typeof o === 'string' ? { v: o, sub: '' } : o;
+  function hideList() { box.style.display = 'none'; activeIdx = -1; }
   function setActive(idx) {
     const items = getItems();
     items.forEach(el => el.classList.remove('act'));
     if (idx >= 0 && idx < items.length) {
-      activeIdx = idx;
-      items[idx].classList.add('act');
-      items[idx].scrollIntoView({ block: 'nearest' });
-    } else {
-      activeIdx = -1;
-    }
+      activeIdx = idx; items[idx].classList.add('act'); items[idx].scrollIntoView({ block: 'nearest' });
+    } else activeIdx = -1;
   }
-
   function selectItem(idx) {
     const items = getItems();
     if (idx < 0 || idx >= items.length || !curInput) return;
-    curInput.value = items[idx].textContent;
+    curInput.value = items[idx].dataset.v;
     curInput.dataset.typing = '0';
     hideList();
     curInput.dispatchEvent(new Event('input', { bubbles: true }));
   }
-
   function showList(inp) {
     const listKey = inp.dataset.list;
     if (!listKey) return;
-    const opts = LISTS[listKey] || [];
+    const opts = (LISTS[listKey] || []).map(norm);
     const kw = inp.value.trim().toLowerCase();
     const filtered = (inp.dataset.typing === '1' && kw)
-      ? opts.filter(v => v.toLowerCase().includes(kw))
-      : opts;
-
+      ? opts.filter(o => (o.v + ' ' + (o.sub || '')).toLowerCase().includes(kw)) : opts;
     if (!filtered.length) { hideList(); return; }
-
     activeIdx = -1;
-    box.innerHTML = filtered.map(v => '<div class="dd-item">' + esc(v) + '</div>').join('');
-
+    box.innerHTML = filtered.map(o => '<div class="dd-item" data-v="' + esc(o.v) + '">' + esc(o.v) + (o.sub ? '<span class="dd-sub">' + esc(o.sub) + '</span>' : '') + '</div>').join('');
     const rect = inp.getBoundingClientRect();
     const boxW = Math.max(rect.width, 240);
     const left = Math.max(4, Math.min(rect.left, window.innerWidth - boxW - 8));
-
-    box.style.visibility = 'hidden';
-    box.style.display = 'block';
-    box.style.width = boxW + 'px';
-    box.style.left = left + 'px';
-    box.style.maxHeight = '220px';
-
+    box.style.visibility = 'hidden'; box.style.display = 'block';
+    box.style.width = boxW + 'px'; box.style.left = left + 'px'; box.style.maxHeight = '220px';
     const boxH = box.offsetHeight;
     const spaceBelow = window.innerHeight - rect.bottom - 8;
     const spaceAbove = rect.top - 8;
-
     if (spaceBelow >= boxH || spaceBelow >= spaceAbove) {
       box.style.maxHeight = Math.min(220, Math.max(80, spaceBelow)) + 'px';
       box.style.top = (rect.bottom + 2) + 'px';
     } else {
       box.style.maxHeight = Math.min(220, Math.max(80, spaceAbove)) + 'px';
-      const actualH = box.offsetHeight;
-      box.style.top = Math.max(4, rect.top - actualH - 2) + 'px';
+      box.style.top = Math.max(4, rect.top - box.offsetHeight - 2) + 'px';
     }
-
     box.style.visibility = 'visible';
     curInput = inp;
   }
-
   f.addEventListener('focusin', e => {
     const t = e.target;
-    if (isDropTarget(t)) {
-      t.dataset.typing = '0';
-      showList(t);
-    } else if (curInput && t !== curInput) {
-      hideList();
-    }
+    if (isDropTarget(t)) { t.dataset.typing = '0'; showList(t); }
+    else if (curInput && t !== curInput) hideList();
   });
-
   f.addEventListener('input', e => {
+    if (!e.isTrusted) return; /* 선택으로 발생한 이벤트는 목록을 다시 열지 않음 */
     const t = e.target;
-    if (isDropTarget(t)) {
-      t.dataset.typing = '1';
-      showList(t);
-    }
+    if (isDropTarget(t)) { t.dataset.typing = '1'; showList(t); }
   });
-
   f.addEventListener('keydown', e => {
     const t = e.target;
     if (!isDropTarget(t)) return;
-
     if (box.style.display === 'none') {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        t.dataset.typing = '0';
-        showList(t);
-        setActive(0);
-      }
+      if (e.key === 'ArrowDown') { e.preventDefault(); t.dataset.typing = '0'; showList(t); setActive(0); }
       return;
     }
-
     const items = getItems();
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (items.length) setActive((activeIdx + 1) % items.length);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (items.length) setActive(activeIdx <= 0 ? items.length - 1 : activeIdx - 1);
-    } else if (e.key === 'Enter') {
-      if (activeIdx >= 0 && activeIdx < items.length) {
-        e.preventDefault();
-        selectItem(activeIdx);
-      } else {
-        hideList();
-      }
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      hideList();
-    } else if (e.key === 'Tab') {
-      hideList();
-    }
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) setActive((activeIdx + 1) % items.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) setActive(activeIdx <= 0 ? items.length - 1 : activeIdx - 1); }
+    else if (e.key === 'Enter') { if (activeIdx >= 0 && activeIdx < items.length) { e.preventDefault(); selectItem(activeIdx); } else hideList(); }
+    else if (e.key === 'Escape') { e.preventDefault(); hideList(); }
+    else if (e.key === 'Tab') hideList();
   });
-
   box.addEventListener('mousedown', e => {
     const item = e.target.closest('.dd-item');
     if (!item || !curInput) return;
     e.preventDefault();
-    const idx = getItems().indexOf(item);
-    selectItem(idx);
+    selectItem(getItems().indexOf(item));
   });
-
   box.addEventListener('mousemove', e => {
     const item = e.target.closest('.dd-item');
     if (!item) return;
     const idx = getItems().indexOf(item);
     if (idx !== -1 && idx !== activeIdx) setActive(idx);
   });
-
-  document.addEventListener('mousedown', e => {
-    if (!box.contains(e.target) && e.target !== curInput) {
-      hideList();
-    }
-  });
-
+  document.addEventListener('mousedown', e => { if (!box.contains(e.target) && e.target !== curInput) hideList(); });
   f.addEventListener('scroll', hideList, true);
   window.addEventListener('resize', hideList);
 })();
 
+/* ---------------- 상단 바 ---------------- */
 async function copyHtml(html,text){
 try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);return true;}catch(e){}
 try{const el=$('preview');const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);const ok=document.execCommand('copy');sel.removeAllRanges();return ok;}catch(e){return false;}}
@@ -789,13 +958,16 @@ $('sFx').oninput=e=>liveFmt(e.target);
 $('sFx').onchange=e=>{SET.fx=Math.max(1,num(e.target.value)||1300);e.target.value=fmtNum(SET.fx);upd();};
 $('sMerged').onchange=e=>{SET.merged=e.target.checked;upd();};
 $('sN').onchange=e=>{SET.showN=e.target.checked;upd();};
-$('bExample').onclick=()=>{if(confirm('예시(S1826~31 기안)로 채울까요? 현재 입력은 사라집니다.')){S=migrate(example());renderForm();}};
+$('bExample').onclick=()=>{if(confirm('예시(S1826~31 기안)로 채울까요? 현재 입력은 사라집니다.')){S=migrate(example());reapplyAll();renderForm();}};
 $('bReset').onclick=()=>{if(confirm('모든 입력칸을 비웁니다. (목록 관리 · 표폭 · 옵션은 유지) 계속할까요?')){S=blank();renderForm();}};
 $('bExp').onclick=()=>dl('purchase_draft_data.json',JSON.stringify({state:S,settings:SET},null,2));
 $('bImp').onclick=()=>$('fImp').click();
 $('fImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);S=migrate(Object.assign(blank(),o.state||o));if(o.settings)Object.assign(SET,o.settings);syncSet();renderForm();flash('불러왔습니다');}catch(x){flash('파일 오류');}};r.readAsText(f);e.target.value='';};
 function syncSet(){$('sW').value=SET.W;$('sFx').value=fmtNum(SET.fx);$('sMerged').checked=SET.merged;$('sN').checked=SET.showN;applySplit(SET.split);}
-syncSet();renderDls();renderForm();
+
+syncSet();renderDls();
+if(!HAD_STATE)reapplyAll();
+showPage(location.hash==='#rules'?'rules':'form');
 </script>
 </body>
 </html>
