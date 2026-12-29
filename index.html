@@ -354,10 +354,10 @@ if(set.showN){const vN=vals(bc.tN);
 rows.push(['조정예산 ['+n+'척]'].concat(vN).map((x,i)=>td(x,{bold:true,nw:i===0})));}
 return tbl(W,cols,rows);}
 function grid(W,labW,n,rows,o){const cw=equalCols(labW,n,W);const last=rows.length-1;
-const trs=rows.map((r,ri)=>{const hd=!!r.hdr,tt=!!r.total;const bg=(hd||tt)?YEL:'';
+const trs=rows.map((r,ri)=>{const hd=!!r.hdr,tt=!!r.total;
 const cells=[td(r.label,{w:labW,bg:(hd||tt)?YEL:'',bold:hd||tt||o.labBold,nw:true,b:{t:tt?BK:BD,b:tt?BK:BD,l:BD,r:BD}})];
 for(let ci=0;ci<n;ci++){
-const c2=(ci===0);
+const c2=(ci===0);const bg=(hd||tt)?YEL:(c2?GRN:'');
 cells.push(td(r.cells[ci]==null?'':r.cells[ci],{w:cw[ci],bg,bold:hd||tt||o.bold,b:{
 t:(c2&&ri===0)?BL:(tt?BK:BD),
 b:(c2&&ri===last)?BL:(tt?BK:BD),
